@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ilo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pagbirokan iti kasasaad dagiti mannalon para iti 2026 DSWD Emergency Cash Transfer (ECT) iti ili ti Alcala, Cagayan.">
+  <meta name="theme-color" content="#184731">
+  <title>DSWD ECT 2026 — VERIFICATION SYSTEM | Alcala, Cagayan</title>
+  <style>
+    :root {
+      --bg-canvas: #F4F1E8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #FAF8F2;
+      --bg-tint: #F1F5F2;
+
+      --green-950: #0F2E1F;
+      --green-900: #153E2A;
+      --green-800: #184731;
+      --green-700: #1F5B3E;
+      --green-600: #256C4A;
+      --green-100: #E5F1EA;
+      --green-50: #F1F8F4;
+
+      --gold-700: #8D5A0B;
+      --gold-600: #B37412;
+      --gold-500: #CA8A1E;
+      --gold-400: #DFAB3B;
+      --gold-200: #F0DFB8;
+      --gold-100: #F9EED4;
+      --gold-50: #FDF8EC;
+
+      --slate-700: #235367;
+      --slate-100: #E6F0F4;
+      --slate-50: #F2F7F9;
+
+      --error-700: #9E2626;
+      --error-100: #FBEAEA;
+
+      --ink-900: #18231C;
+      --ink-700: #36453C;
+      --ink-500: #55645B;
+      --ink-400: #738178;
+
+      --border-soft: #E5DFD3;
+      --border-mid: #D3CBB9;
+      --border-strong: #B6AD99;
+
+      --shadow-card: 0 14px 36px -10px rgba(21, 62, 42, 0.14), 0 2px 8px rgba(21, 62, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(21, 62, 42, 0.05);
+      --shadow-modal: 0 28px 64px -16px rgba(10, 26, 18, 0.42), 0 4px 16px rgba(10, 26, 18, 0.14);
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    html.large-text {
+      font-size: 18.5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-900);
+      background-color: var(--bg-canvas);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220' viewBox='0 0 480 220'%3E%3Cg fill='none' stroke='%23184731' stroke-opacity='0.042' stroke-width='1.2'%3E%3Cpath d='M0 40 C 120 12, 120 12, 240 40 C 360 68, 360 68, 480 40'/%3E%3Cpath d='M0 95 C 120 67, 120 67, 240 95 C 360 123, 360 123, 480 95'/%3E%3Cpath d='M0 150 C 120 122, 120 122, 240 150 C 360 178, 360 178, 480 150'/%3E%3Cpath d='M0 205 C 120 177, 120 177, 240 205 C 360 233, 360 233, 480 205'/%3E%3C/g%3E%3C/svg%3E");
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--gold-500);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .harvest-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, #9C660F 0%, #DFAB3B 32%, #ECC15A 50%, #DFAB3B 68%, #9C660F 100%);
+      width: 100%;
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      background: radial-gradient(circle at 85% 18%, rgba(223, 171, 59, 0.14) 0%, rgba(223, 171, 59, 0) 44%),
+                  linear-gradient(168deg, var(--green-800) 0%, var(--green-900) 62%, var(--green-950) 100%);
+      color: #FFFFFF;
+      padding: 18px 20px 68px;
+      overflow: hidden;
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='260' viewBox='0 0 640 260'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.055' stroke-width='1.3'%3E%3Cpath d='M0 190 C 160 130, 160 130, 320 190 C 480 250, 480 250, 640 190'/%3E%3Cpath d='M0 218 C 160 158, 160 158, 320 218 C 480 278, 480 278, 640 218'/%3E%3Cpath d='M0 246 C 160 186, 160 186, 320 246 C 480 306, 480 306, 640 246'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom center;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .civic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #EFE5CC;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(223, 171, 59, 0.34);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .civic-tag .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    .text-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .text-toggle:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .text-toggle:focus-visible {
+      outline: 2px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    .text-toggle[hidden] {
+      display: none !important;
+    }
+
+    .text-toggle[aria-pressed="true"] {
+      background: var(--gold-400);
+      color: var(--green-950);
+      border-color: var(--gold-400);
+    }
+
+    .text-toggle-icon {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .emblem-wrap {
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ECEEEB;
+      border: 2.5px solid rgba(223, 171, 59, 0.82);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .program-kicker {
+      margin: 0 0 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F0D084;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 4.1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+    }
+
+    .site-subtitle {
+      margin: 7px 0 0;
+      font-size: 0.93rem;
+      color: #D7E5DC;
+      line-height: 1.42;
+      text-wrap: balance;
+    }
+
+    /* Main container */
+    .main-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      margin: -38px auto 0;
+      padding: 0 16px 36px;
+      flex: 1;
+    }
+
+    /* Search Card */
+    .search-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      animation: fadeUp 0.35s ease-out both;
+    }
+
+    .card-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 26px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-lead-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green-100);
+      color: var(--green-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-lead p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-700);
+      line-height: 1.48;
+    }
+
+    .card-lead strong {
+      color: var(--green-900);
+      font-weight: 700;
+    }
+
+    .search-form {
+      padding: 26px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      letter-spacing: 0.005em;
+    }
+
+    .req {
+      color: var(--error-700);
+      font-weight: 800;
+      margin-left: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 44px 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-900);
+      background: #FFFFFF;
+      border: 1.75px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field-input::placeholder {
+      text-transform: none;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: #87928B;
+    }
+
+    .field-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--green-700);
+      box-shadow: 0 0 0 4px rgba(24, 71, 49, 0.14);
+      background: #FFFFFF;
+    }
+
+    .field-input[aria-invalid="true"] {
+      border-color: var(--error-700);
+      background: #FFFDFD;
+    }
+
+    .field-input[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 4px rgba(158, 38, 38, 0.14);
+    }
+
+    .clear-input-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .clear-input-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .clear-input-btn:hover {
+      background: #EEEAE0;
+      color: var(--ink-900);
+    }
+
+    .clear-input-btn:focus-visible {
+      outline: 2px solid var(--green-700);
+      outline-offset: 1px;
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-500);
+      line-height: 1.38;
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--error-700);
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field-error.visible {
+      display: flex;
+    }
+
+    .spelling-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tint);
+      border: 1px solid #DBE6DF;
+      font-size: 0.81rem;
+      color: var(--ink-700);
+      line-height: 1.42;
+      margin-top: 2px;
+    }
+
+    .spelling-tip svg {
+      flex-shrink: 0;
+      color: var(--green-700);
+      margin-top: 2px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 54px;
+      padding: 12px 22px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1.75px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.08s ease, box-shadow 0.16s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--green-800);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px -2px rgba(24, 71, 49, 0.34);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-900);
+      box-shadow: 0 6px 18px -2px rgba(24, 71, 49, 0.42);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink-700);
+      border-color: var(--border-mid);
+      padding: 12px 22px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink-900);
+    }
+
+    /* 3-Step Guide */
+    .guide-section {
+      margin-top: 22px;
+      animation: fadeUp 0.42s ease-out 0.06s both;
+    }
+
+    .guide-heading {
+      margin: 0 0 10px 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .guide-step {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .guide-step h3 {
+      margin: 0 0 3px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .guide-step p {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+
+    /* Contact reminder banner */
+    .at-banner {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--gold-50);
+      border: 1px solid var(--gold-200);
+      border-left: 4px solid var(--gold-500);
+      animation: fadeUp 0.45s ease-out 0.1s both;
+    }
+
+    .at-banner-icon {
+      color: var(--gold-700);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .at-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #48320D;
+      line-height: 1.45;
+    }
+
+    .at-banner strong {
+      color: #362305;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 4px 20px 30px;
+      text-align: center;
+      color: var(--ink-500);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    .footer-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    .footer-privacy {
+      margin: 0;
+      color: var(--ink-400);
+      font-size: 0.75rem;
+      text-wrap: balance;
+    }
+
+    .footer-credit {
+      margin: 12px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      max-width: 420px;
+      font-size: 0.78rem;
+      color: var(--ink-500);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-credit strong {
+      color: var(--green-800);
+      font-weight: 700;
+    }
+
+    /* ================= MODAL POPUP ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(13, 30, 21, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: min(90vh, 760px);
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(14px) scale(0.975);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-dialog:focus {
+      outline: none;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-accent-bar {
+      height: 6px;
+      width: 100%;
+      flex-shrink: 0;
+      background: var(--gold-500);
+    }
+
+    .modal-dialog.tone-amber .modal-accent-bar {
+      background: linear-gradient(90deg, #B37412 0%, #DFAB3B 50%, #B37412 100%);
+    }
+
+    .modal-dialog.tone-slate .modal-accent-bar {
+      background: linear-gradient(90deg, #1F4E62 0%, #3A7A94 50%, #1F4E62 100%);
+    }
+
+    .modal-dialog.tone-green .modal-accent-bar {
+      background: linear-gradient(90deg, #164C32 0%, #2B7E55 50%, #164C32 100%);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px 0;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-pill.amber {
+      background: var(--gold-100);
+      color: #774705;
+      border: 1px solid var(--gold-200);
+    }
+
+    .status-pill.slate {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid #C8DDE6;
+    }
+
+    .status-pill.green {
+      background: var(--green-100);
+      color: var(--green-900);
+      border: 1px solid #C6E0D1;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--ink-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #EBE6DA;
+      color: var(--ink-900);
+      border-color: var(--border-mid);
+    }
+
+    .modal-close-btn:focus-visible {
+      outline: 2.5px solid var(--gold-500);
+      outline-offset: 2px;
+    }
+
+    .modal-body {
+      padding: 16px 24px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .back-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      margin: 0 0 10px;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--green-700);
+      cursor: pointer;
+    }
+    .back-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .match-context-note {
+      margin: 0 0 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      border: 1px solid #D3E3EA;
+      padding: 6px 11px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .farmer-identity {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .identity-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 3px;
+    }
+
+    .farmer-name {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+
+    .farmer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-item svg {
+      color: var(--green-700);
+      flex-shrink: 0;
+    }
+
+    /* Remarks Hero Box inside popup */
+    .remarks-box {
+      background: var(--gold-50);
+      border: 1.5px solid var(--gold-200);
+      border-left: 5px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+    }
+
+    .remarks-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .remarks-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+    }
+
+    .remarks-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6B4105;
+      background: rgba(202, 138, 30, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .remarks-text {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #2A1B06;
+      line-height: 1.55;
+      letter-spacing: 0.008em;
+      word-break: break-word;
+    }
+
+    .remarks-divider {
+      border: 0;
+      border-top: 1.5px dashed #E2C992;
+      margin: 14px 0 12px;
+    }
+
+    .remarks-at-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #462F0A;
+      line-height: 1.48;
+    }
+
+    .remarks-at-note svg {
+      flex-shrink: 0;
+      color: var(--gold-600);
+      margin-top: 2px;
+    }
+
+    .rsbsa-reassurance {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--green-50);
+      border: 1px solid #C6E0D1;
+      border-left: 4px solid var(--green-700);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--green-950);
+      line-height: 1.48;
+    }
+
+    .rsbsa-reassurance svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--green-700);
+      margin-top: 2px;
+    }
+
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink-700);
+      background: #FFFFFF;
+      border: 1px solid var(--border-mid);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink-900);
+    }
+
+    .util-btn.copied {
+      background: var(--green-100);
+      border-color: #B4D7C3;
+      color: var(--green-900);
+    }
+
+    /* Candidate selector list */
+    .modal-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.28;
+    }
+
+    .modal-desc {
+      margin: 0 0 15px;
+      font-size: 0.91rem;
+      color: var(--ink-700);
+      line-height: 1.48;
+    }
+
+    .query-chip {
+      display: inline-block;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 13px;
+      word-break: break-word;
+    }
+
+    .query-chip span {
+      font-weight: 500;
+      color: var(--ink-500);
+      margin-right: 5px;
+    }
+
+    .candidate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .candidate-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      min-height: 68px;
+      background: #FFFFFF;
+      border: 1.75px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .candidate-btn:hover {
+      border-color: var(--green-700);
+      background: var(--green-50);
+      box-shadow: 0 4px 12px rgba(24, 71, 49, 0.09);
+    }
+
+    .candidate-btn:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    .candidate-name {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.3;
+    }
+
+    .candidate-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    .candidate-arrow {
+      color: var(--green-700);
+      flex-shrink: 0;
+    }
+
+    /* Not Found tips */
+    .tips-list {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.87rem;
+      color: var(--ink-700);
+      line-height: 1.45;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .tips-list svg {
+      color: var(--green-700);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notfound-at-box {
+      background: var(--green-50);
+      border: 1px solid #C6E0D1;
+      border-left: 4px solid var(--green-700);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--green-950);
+      line-height: 1.46;
+    }
+
+    .notfound-at-box svg {
+      flex-shrink: 0;
+      color: var(--green-700);
+      margin-top: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      padding: 14px 24px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .modal-footer .btn {
+      min-height: 48px;
+      font-size: 0.94rem;
+    }
+
+    #printSlip {
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        padding: 14px 16px 58px;
+      }
+      .header-topbar {
+        margin-bottom: 18px;
+        gap: 8px;
+      }
+      .civic-tag {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+      }
+      .text-toggle {
+        font-size: 0.72rem;
+        padding: 5px 10px;
+      }
+      .brand-lockup {
+        gap: 14px;
+      }
+      .emblem-wrap {
+        width: 74px;
+        height: 74px;
+        border-width: 2px;
+      }
+      .card-lead {
+        padding: 15px 18px;
+      }
+      .search-form {
+        padding: 20px 18px 22px;
+        gap: 16px;
+      }
+      .form-actions {
+        flex-direction: column;
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      .guide-step {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        column-gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+      }
+      .step-num {
+        grid-row: 1 / 3;
+        margin-bottom: 0;
+        margin-top: 2px;
+      }
+      .modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+      }
+      .modal-dialog {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+      .modal-header {
+        padding: 14px 16px 0;
+      }
+      .modal-body {
+        padding: 12px 16px 14px;
+      }
+      .farmer-identity {
+        padding: 11px 13px;
+        margin-bottom: 11px;
+      }
+      .remarks-box {
+        padding: 13px 14px 12px;
+      }
+      .remarks-divider {
+        margin: 10px 0 9px;
+      }
+      .rsbsa-reassurance {
+        margin-top: 10px;
+        padding: 10px 12px;
+        font-size: 0.83rem;
+        line-height: 1.42;
+      }
+      .utility-row {
+        margin-top: 10px;
+      }
+      .modal-footer {
+        padding: 11px 16px 14px;
+        flex-direction: row;
+      }
+      .modal-footer .btn-secondary {
+        padding: 10px 16px;
+      }
+      .farmer-name {
+        font-size: 1.12rem;
+      }
+      .remarks-text {
+        font-size: 0.96rem;
+        line-height: 1.46;
+      }
+      .remarks-at-note {
+        font-size: 0.85rem;
+        line-height: 1.42;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .harvest-ribbon,
+      .site-header,
+      .main-wrap,
+      .site-footer,
+      .modal-backdrop,
+      .skip-link {
+        display: none !important;
+      }
+      #printSlip.ready {
+        display: block !important;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px;
+        border: 1.5px solid #222;
+        font-family: var(--font-sans);
+        color: #111;
+      }
+      .ps-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 2px solid #184731;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+      .ps-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1.5px solid #184731;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .ps-kicker {
+        font-size: 10.5pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #184731;
+        margin: 0 0 4px;
+      }
+      .ps-title {
+        font-family: var(--font-serif);
+        font-size: 16.5pt;
+        margin: 0;
+      }
+      .ps-row {
+        margin-bottom: 10px;
+        font-size: 11.5pt;
+      }
+      .ps-label {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 8.5pt;
+        letter-spacing: 0.06em;
+        color: #444;
+        display: block;
+      }
+      .ps-val {
+        font-size: 13pt;
+        font-weight: 700;
+      }
+      .ps-remarks {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border: 1.5px solid #555;
+        border-left: 5px solid #184731;
+        background: #FAF8F2;
+      }
+      .ps-rem-text {
+        font-size: 12.5pt;
+        font-weight: 700;
+        margin: 6px 0 12px;
+        line-height: 1.45;
+      }
+      .ps-at {
+        border-top: 1px dashed #777;
+        padding-top: 10px;
+        font-size: 11pt;
+        font-weight: 600;
+        margin: 0;
+      }
+      .ps-rsbsa-note {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border: 1px solid #184731;
+        border-left: 4px solid #184731;
+        background: #F1F8F4;
+        font-size: 10.5pt;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .ps-foot {
+        margin-top: 18px;
+        font-size: 9pt;
+        color: #555;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#firstName">Laktawan iti pagbirokan</a>
+  <div class="harvest-ribbon" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-topbar">
+        <div class="civic-tag">
+          <span class="dot" aria-hidden="true"></span>
+          Ili ti Alcala &middot; Cagayan
+        </div>
+        <button type="button" id="textSizeBtn" class="text-toggle" aria-pressed="false" aria-label="Padakkelen ti letra" hidden>
+          <span class="text-toggle-icon" aria-hidden="true">A+</span>
+          <span>Dakkel a Letra</span>
+        </button>
+      </div>
+
+      <div class="brand-lockup">
+        <div class="emblem-wrap">
+          <img id="maoLogoImg" class="emblem-img" src="data:image/jpeg;base64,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" alt="Office of the Municipal Agriculturist — Alcala, Cagayan logo" width="90" height="90">
+        </div>
+        <div class="brand-copy">
+          <p class="program-kicker">DSWD Emergency Cash Transfer (ECT) &middot; 2026</p>
+          <h1 class="site-title">VERIFICATION SYSTEM</h1>
+          <p class="site-subtitle">Pagkitaan iti rason (remarks) dagiti saan a benepisiario &mdash; Alcala,&nbsp;Cagayan</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="search-card" aria-labelledby="searchCardIntro">
+      <div class="card-lead">
+        <div class="card-lead-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+        <p id="searchCardIntro">
+          Isurat ti <strong>umuna a nagan</strong>, <strong>tengnga a nagan</strong>, ken <strong>apelyidom</strong> iti baba, sa pinduten ti <strong>Biroken</strong> tapno agparang ti remarks no apay a saanka a benepisiario.
+        </p>
+      </div>
+
+      <div id="searchForm" class="search-form" role="search" aria-label="Pagbirokan iti nagan ti mannalon">
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="firstName">Umuna a Nagan<span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              class="field-input"
+              placeholder="Isurat ti umuna a nagan"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="80"
+              aria-required="true"
+              aria-describedby="firstNameError"
+            >
+            <button type="button" class="clear-input-btn" data-target="firstName" aria-label="Clear umuna a nagan" tabindex="-1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <p id="firstNameError" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="middleName">Tengnga a Nagan<span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="middleName"
+              name="middleName"
+              class="field-input"
+              placeholder="Isurat ti tengnga a nagan"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="80"
+              aria-required="true"
+              aria-describedby="middleNameHint middleNameError"
+            >
+            <button type="button" class="clear-input-btn" data-target="middleName" aria-label="Clear tengnga a nagan" tabindex="-1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <p id="middleNameHint" class="field-hint">Mabalin ti kompleto a tengnga a nagan wenno ti umuna a letra (inisial).</p>
+          <p id="middleNameError" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="lastName">Apelyido<span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              class="field-input"
+              placeholder="Isurat ti apelyido"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="80"
+              aria-required="true"
+              aria-describedby="lastNameError"
+            >
+            <button type="button" class="clear-input-btn" data-target="lastName" aria-label="Clear apelyido" tabindex="-1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <p id="lastNameError" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="spelling-tip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <span>Saan a masapul a dakkel a letra. Agpada ti <strong>N</strong> ken <strong>&Ntilde;</strong>, <strong>DELA CRUZ</strong> ken <strong>DELACRUZ</strong>, ken saan a kasapulan nga ikabil ti <strong>JR / SR / III</strong>.</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="searchBtn" class="btn btn-primary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Biroken</span>
+          </button>
+          <button type="button" id="clearAllBtn" class="btn btn-secondary">
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-label="Kasano nga usaren">
+      <h2 class="guide-heading">Kasano nga Usaren</h2>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Isurat ti Nagan</h3>
+          <p>Ikabil ti umuna, tengnga a nagan (wenno inisial), ken apelyido.</p>
+        </div>
+        <div class="guide-step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Pinduten ti Biroken</h3>
+          <p>Agparang a dagus ti popup a mangipakita iti rason (remarks).</p>
+        </div>
+        <div class="guide-step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Makiuman iti AT</h3>
+          <p>No adda saludsod, agdamag iti Agricultural Technician ti barangayyo.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="at-banner" aria-label="Palagip">
+      <svg class="at-banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <p><strong>Pakaammo:</strong> No adda damag ket kontaken yo ti Agricultural Technician yo a naka tuding dita barangayyo.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-meta">
+      <span>2026 DSWD ECT &middot; Alcala, Cagayan</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span id="recordStats">1,136 a rekord &middot; 25 a barangay</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span>Offline-ready</span>
+    </div>
+    <p class="footer-privacy">Para iti personal a panagkita laeng. Naabbongan dagiti sensitibo a detalye kas panangsalaknib iti pribasidad.</p>
+    <p class="footer-credit">Developed by: <strong>Engr. John Mark C. Contillo, ABE</strong></p>
+  </footer>
+
+  <!-- Result Popup Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div id="modalDialog" class="modal-dialog tone-amber" role="dialog" aria-modal="true" aria-labelledby="modalHeading" tabindex="-1">
+      <div class="modal-accent-bar" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div id="modalStatusPill" class="status-pill amber"></div>
+        <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="Iserra ti popup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Clean Printable Verification Slip -->
+  <div id="printSlip" aria-hidden="true"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Required messages displayed inside the remarks popup
+    const AT_REMINDER = "No adda damag ket kontaken yo ti Agricultural Technician yo a naka tuding dita barangayyo.";
+    const RSBSA_NOTICE = "Saan a naikkat ti RSBSA Registration yo. Farmer kayo latta ditoy Alcala. 3373 rice farmers laeng ti alokasion tayo gamin. Saan a masapasap. Pasensia apo.";
+
+    // Baked-in database from "2026 ECT not beneficiaries.csv" (1,136 records, 25 barangays)
+    const BARANGAYS = ["Abbeg","Afusing Bato","Afusing Daga","Agani","Baculod","Baybayog","Cabuluan","Calantac","Carallangan","Centro Norte Pob.","Centro Sur Pob.","Dalaoig","Damurog","Jurisdiction","Malalatan","Maraburab","Masin","Pagbangkeruan","Pared","Piggatan","Pinopoc","Pussian","San Esteban","Tamban","Tupang"];
+    const REMARKS = [{"t":"N KA A BENEPISIARIO APO. NEXT TIME PO.","c":"Pakaammo ti Estado"},{"t":"SAAN KA A BENEPISIARIO TA REPORTED KA A SAAN NAGMULA LAST CROPPING (2026 WET SEASON)","c":"Saan a Nagmula (2026 Wet Season)"},{"t":"NAKA-APIT KAN WENNU MATURITY STAGE TI PAGAY IDI NAGPA-REPORT KAMI TI PARA KADAYTOY NGA FINANCIAL ASSISTANCE IDI OKTOBRE","c":"Naka-apit / Maturity Stage"},{"t":"REPORTED KA APO NGA SAAN KAN AGTALTALON/ AWAN TALON MON.","c":"Saan nga Agtaltalon / Awan Talon"},{"t":"REPORTED KA NGA ADDA ABROAD NGA AGTRABTRABAHO. NEXT TIME PO.","c":"Agtrabtrabaho iti Abroad"},{"t":"NAKAALA KA TI ECT (10K) DIAY GATTARAN BASED ITI RECORD MI","c":"Nakaala iti ECT idiay Gattaran"}];
+    // Tuple format: [firstName, middleName, lastName, suffix, barangayIdx, remarkIdx, rsbsaTail]
+    const RAW_RECORDS = [["ROGELIO","BERGANIA","AGAMATA","JR",0,0,"000119"],["LEAN","RAMOS","DUQUE","",2,0,"000414"],["MARLON","SACOBO","SORIANO","",3,0,"000276"],["AGUSTIN","NARCISO","SIPIN","JR",5,0,"000281"],["ZENAIDA","DELACRUZ","DOMINGO","",6,0,"000133"],["FERDINAND","UANANG","ARESTA","",7,0,"000117"],["EDGAR","PATTUNG","CABANG","",7,0,"000150"],["JIMMY","NOCA","VALENCIANO","",7,0,"000303"],["ANTONIO","SULDAN","CABACUNGAN","JR",8,0,"000058"],["EUGENIO","PAAT","PILLOS","JR",9,0,"8CUVIO"],["MARY JANE","NACENO","DELOS SANTOS","",11,0,"000162"],["MELCHOR","ARESTA","BANIAGA","",13,0,"000409"],["JUDITH","ADVIENTO","CABADING","",13,0,"000076"],["GENESIS","ALARIAO","VELASCO","",13,0,"000404"],["REYMUNDO","CABILDO","VENTURA","",13,0,"000053"],["RECTO","CATILOD","AGBULOS","",16,0,"000138"],["ROGER","PARINAS","AGBULOS","",16,0,"000150"],["ROGELIO","ANTONIO","BATALLA","",17,0,"000112"],["ROMULO","TABURADA","PENALBER","SR",19,0,"000177"],["BALBINO","FONTIBEROS","ORPILLA","",20,0,"000370"],["FERNANDO","ORIAS","ACUNA","",23,0,"000255"],["MARIO","GEROY","ASCION","",24,0,"000131"],["NIXON","MANUEL","VILLAR","",24,0,"000187"],["BENJAMIN","SALEM","ANCHETA","",0,1,"000088"],["BILLY","DELA CRUZ","ANCHETA","",0,1,"000237"],["ROSEMARIE","RECOLIZADO","ANTONIO","",0,1,"000157"],["LOURDES","TABANGCURA","BANERA","",0,1,"000085"],["GERARDO","DE LEON","CIELOS","",0,1,"000060"],["JOHNNY","ARIOS","CIELOS","",0,1,"000087"],["JUMAR","ARIOS","CIELOS","",0,1,"000106"],["MARIO","BANGLOY","CORPUZ","",0,1,"000114"],["MAXIMA","VENTURA","CORPUZ","",0,1,"000094"],["MELCHOR","BANGLOY","CORPUZ","",0,1,"000123"],["ROMEO","ANCHETA","CORPUZ","JR",0,1,"000125"],["JAYR","DALUDADO","GUZMAN","",0,1,"2P6ARN"],["MARIBEL","CORPUZ","LABANDILLO","",0,1,"WXPGVR"],["JOSEPHINE","SALEM","PACQUING","",0,1,"000248"],["MUNIBETH","CABAG","PACQUING","",0,1,"YCJGD6"],["CHARLIE","RAGUDO","RECOLIZADO","",0,1,"000059"],["DOMINADOR","RAGUDO","RECOLIZADO","JR",0,1,"000061"],["JAYLORD","PASCUA","REYNOSO","",0,1,"000169"],["CLARIBEL","CORPUZ","RODRIGUEZ","",0,1,"000109"],["LORNA","URMANITA","SALEM","",0,1,"000065"],["BETTY","SUAZON","BERGONIA","",2,1,"000087"],["EDISON","DURUIN","BERGONIA","",2,1,"000410"],["CHONA","PENUELA","CAFIRMA","",2,1,"000303"],["EDGAR","FULLANTE","AGUSTIN","",4,1,"000286"],["DIONISIO","CORPUZ","BALBUENA","",4,1,"000231"],["LOLITA","SAPINA","DE LEON","",4,1,"000284"],["LORNA","CEDRON","DE LEON","",4,1,"000148"],["SUSAN","PADILLA","DE LEON","",4,1,"000182"],["RONALD","SALAZAR","PINON","",4,1,"000251"],["MERLIN","SALAZAR","REYNOSO","",4,1,"000221"],["FILEMON","BESAS","SADUCOS","",4,1,"000350"],["ADORACION","BATAN","SALAZAR","",4,1,"000107"],["CHUKIE LON","DELA PENA","VARILA","",4,1,"000076"],["DEXTER","DE LA PENA","VARILA","",4,1,"000261"],["LEONARDO","DE LEON","VERGARA","",4,1,"000045"],["JOVELYN","PULIDO","ABUAN","",5,1,"000122"],["JOVIE","JAVIER","ADVIENTO","",5,1,"000275"],["EDNA","BALBUENA","ANTONIO","",5,1,"000011"],["NORMA","DE LEON","BALBUENA","",5,1,"000064"],["REMSIE","MACAPULAY","BALBUENA","",5,1,"000071"],["MELCHOR","CACATIAN","BATTAD","",5,1,"53MOA5"],["MELQUIADES","CACATIAN","BATTAD","",5,1,"LVAMV9"],["MELQUIADES","BOLANIO","BATTAD","",5,1,"000379"],["MANOLO","CASTRO","CORPUZ","",5,1,"000026"],["REX","ANTONIO","CORPUZ","",5,1,"000003"],["JANDALYN","VELASCO","DURUIN","",5,1,"000016"],["MILAGROS","CASTRO","GAZMEN","",5,1,"000031"],["PEDRO","CORPUZ","GUZMAN","JR",5,1,"1RHTFF"],["LUZVIMINDA","ALTARES","LAZARO","",5,1,"000098"],["MHAY ANN","CORPUZ","PATTUNG","",5,1,"000050"],["CORONA","VELASCO","PULIDO","",5,1,"000111"],["JOSEPH","SIAZON","ROBLES","",5,1,"000018"],["REYNALDO","CUDAL","UANGAG","JR",5,1,"000394"],["MILA","DURAN","ABALOS","",6,1,"000465"],["MARK ANTHONY","SIMANGAN","ADIATON","",6,1,"000158"],["SAGRADA","SIMANGAN","ADIATON","",6,1,"000028"],["DENIE","SIMANGAN","ADVINCULA","",6,1,"000377"],["ALBERT","GANGUB","ANCHETA","",6,1,"000405"],["CAROL","BADDUA","ANCHETA","",6,1,"000212"],["DANTE","GANGOB","ANCHETA","JR",6,1,"000027"],["NADIE","GANGOB","ANCHETA","",6,1,"000402"],["NOEL","ORPILLA","ANCHETA","",6,1,"000253"],["ALIMAR","AGUSTIN","ARIOS","",6,1,"000391"],["ANGELITO","BATUGAL","ARIOS","",6,1,"000246"],["ARIEL","MABBORANG","ARIOS","",6,1,"000168"],["CHRISTY","CONAG","ARIOS","",6,1,"000286"],["HERMINIGILDO","BATUGAL","ARIOS","",6,1,"000026"],["JERRY","BATOGAL","ARIOS","",6,1,"000016"],["JOPEL","CASTRO","ARIOS","",6,1,"000257"],["LAURA","MABBORANG","ARIOS","",6,1,"000014"],["LIM","CANSEJO","ARIOS","",6,1,"000273"],["MARCELO","CANCEJO","ARIOS","JR",6,1,"000017"],["RANDY","CANCEJO","ARIOS","",6,1,"000144"],["REYNALDO","LIMON","ARIOS","",6,1,"000259"],["RICHARD","BATUGAL","ARIOS","",6,1,"000252"],["ROLANDO","LIMON","ARIOS","",6,1,"000007"],["ROMAGNO","LAGRIO","ARIOS","",6,1,"000177"],["ROMEO","LIMON","ARIOS","",6,1,"000337"],["ROSEMARIE","GUZMAN","ARIOS","",6,1,"000314"],["RUFINO","CANCEJO","ARIOS","",6,1,"000264"],["CELIA","LUIS","BACULI","",6,1,"000126"],["JOSEFINA","DURAN","BACULI","",6,1,"000441"],["JULIET","CORPUZ","BANAGA","",6,1,"000374"],["FREDDIE","SIMANGAN","BANGAYAN","",6,1,"000447"],["VICENTE","DOLORES","BULUSAN","",6,1,"000243"],["LYDIA","GUAVIS","BUMANGLAG","",6,1,"000214"],["REY","BARNATIA","CALAOSTRO","",6,1,"000254"],["RICHARD","BARRITO","CANTONG","",6,1,"000180"],["MARILYN","SIMANGAN","CAUAN","",6,1,"000089"],["CARLOS","BUENO","CORPUZ","",6,1,"000170"],["CLARITA","ARCAINA","CORPUZ","",6,1,"000249"],["JAIME","SIMANGAN","CORPUZ","",6,1,"000185"],["CHONAGEL","BARCELLANO","DAGUIO","",6,1,"X5MICW"],["NOIMIE","SIMANGAN","DALO","",6,1,"000009"],["JOSEPH","CAMAYANG","DELA CRUZ","",6,1,"000339"],["MYRNA","BACANAY","DELA CRUZ","",6,1,"000452"],["RAMON","PAMITTAN","DELA CRUZ","",6,1,"000003"],["ROMEO","PAMITTAN","DELA CRUZ","",6,1,"000343"],["ROMEO","PAMITTAN","DELACRUZ","",6,1,"000240"],["BANGIE","DURAN","DOMINGO","",6,1,"000453"],["EDGAR","ARIOS","DONATO","",6,1,"000277"],["MARIETTA","CASTRO","DONATO","",6,1,"000172"],["CLARIBEL","MARZAN","DURAN","",6,1,"000112"],["ELIODORO","PACQUING","DURAN","",6,1,"000244"],["BENEDICT","GABRIEL","DURUIN","",6,1,"000302"],["MILAGROS","MABBORANG","GALIZA","",6,1,"000248"],["EDUARDO","PASCUAL","GANNABAN","",6,1,"000390"],["DIOSDADO","CORPUZ","GARCIA","",6,1,"000222"],["ORLANDO","CORPUZ","GARCIA","",6,1,"V73HXY"],["REYGIE","DURAN","GARO","",6,1,"TRZG1D"],["HAROLD","TALAY","GARUNAY","",6,1,"HR3SEE"],["JOHN","CAUILAN","GIMENO","",6,1,"000311"],["MARITES","CAPILI","GUZMAN","",6,1,"000315"],["CAROL","ANCHETA","LOPEZ","",6,1,"000105"],["FLORDELUNA","PALATTAO","LUIS","",6,1,"000015"],["IGNACIA","SIMANGAN","LUIS","",6,1,"GMHN69"],["IRENE","DURAN","LUIS","",6,1,"000333"],["MARIBEL","DELA CRUZ","LUIS","",6,1,"000255"],["EMELIE","SIMANGAN","MALLARI","",6,1,"000271"],["JEFFREY","ANCHETA","MARIBBAY","",6,1,"000010"],["FRANCISCO","SALES","MARZAN","",6,1,"000378"],["NIXHYLE SHAINE","TAN","MERIN","",6,1,"TUJT64"],["MARLON","VILEZ","PACQUING","",6,1,"000160"],["MICHAEL","PALANGGOY","PADILLA","",6,1,"000006"],["MILBERT","BUENO","PADILLA","",6,1,"000025"],["MILFONS","SABBEN","PADILLA","",6,1,"000367"],["JEFFREY","PADILLA","PAGULAYAN","",6,1,"000001"],["MARITES","MABUTI","PALANGGOY","",6,1,"000275"],["SOFRONIO","ARIOS","PALANGGOY","",6,1,"000157"],["ANGELINO","CORPUZ","PAMITTAN","JR",6,1,"000354"],["JOEY","GABUYO","PASCUAL","",6,1,"000005"],["ROEL","PALINGAYAN","RAMOS","",6,1,"000345"],["CONSTANCIA","CABRIDO","SANTIAGO","",6,1,"000022"],["JOSE","CABRIDO","SANTIAGO","JR",6,1,"000202"],["ARIS JAY","BUMAGAT","SIMANGAN","",6,1,"5HPW4I"],["CARLOS","ADVIENTO","SIMANGAN","",6,1,"000021"],["EDUARDO","PALANGOY","SIMANGAN","",6,1,"000006"],["EDUARDO","PALANGGOY","SIMANGAN","",6,1,"000320"],["JAY","ANOYA","SIMANGAN","",6,1,"MYLWE2"],["JAYMAR","DOMINGO","SIMANGAN","",6,1,"000171"],["MARITES","DELA CRUZ","SIMANGAN","",6,1,"000297"],["NICANOR","DELA CRUZ","SIMANGAN","",6,1,"000241"],["RENATO","LUVIDO","SIMANGAN","",6,1,"000001"],["ROMNICK","PINON","SIMANGAN","",6,1,"000142"],["RONNIE","PALANGGOY","SIMANGAN","",6,1,"000242"],["ROSEMARIE","RUECO","SIMANGAN","",6,1,"000263"],["RUFALITO","ADVIENTO","SIMANGAN","",6,1,"000318"],["VANESSA MAE","DAGUIO","SIMANGAN","",6,1,"000007"],["JOHNY","DELA CRUZ","SIUAGAN","",6,1,"LBG1H6"],["MARIVIC","DELA CRUZ","SIUAGAN","",6,1,"000002"],["ERLBERT","CATRIZ","TABAO","",6,1,"000154"],["MERLITA","DELA CRUZ","VICTORIO","",6,1,"000155"],["JOEY","NMMN","ESPIRITU","",7,1,"000601"],["LEONORA","TAMAYO","PITAS","",7,1,"000130"],["JERSON","TAMAYO","TEANO","",7,1,"000257"],["EUGINE","ESPANTO","TORADO","",7,1,"FUQRFJ"],["CAROLINA","TORRES","VERZOLA","",7,1,"000595"],["ELENA","DAGUIO","ABAD","",8,1,"000056"],["ARNOLD","PAGADUAN","AGPOON","",8,1,"000239"],["MELANIE","PAGADUAN","AGPOON","",8,1,"000133"],["RODRIGO","FERNANDEZ","AGPOON","",8,1,"000184"],["WILLY","FERNANDEZ","AGPOON","",8,1,"000125"],["EDUARDO","MARCOS","ANCIADO","",8,1,"000126"],["MICHAEL","VENTURA","ARELLANO","",8,1,"000002"],["VANESSA","HALOG","BALANGUE","",8,1,"000204"],["MERCEDES","RAMOS","BANERA","",8,1,"000119"],["ROSARIO","BOLANIO","BATTAD","",8,1,"000144"],["ELENA","DAGUIO","BITAMOG","",8,1,"000123"],["NIEVES","DELA CRUZ","BITAMOG","",8,1,"000103"],["ALDREN","GRATE","CABACUNGAN","",8,1,"000003"],["ALMARITA","ARELLANO","CABACUNGAN","",8,1,"000179"],["ALVIN","ARELLANO","CABACUNGAN","",8,1,"000236"],["ARIEL","ARELLANO","CABACUNGAN","",8,1,"000158"],["EDGAR","SANTIAGO","CABACUNGAN","",8,1,"000050"],["EDUARD","MAGUDDAYAO","CABACUNGAN","",8,1,"000252"],["EDWIN","PAVO","CABACUNGAN","",8,1,"000049"],["ERMA","GRATE","CABACUNGAN","",8,1,"000181"],["FELICIDAD","UANGAG","CABACUNGAN","",8,1,"000190"],["GENELYN","PONCE","CABACUNGAN","",8,1,"000178"],["JULITA","VILLASPIN","CABACUNGAN","",8,1,"000163"],["LORNA","UANGAG","CABACUNGAN","",8,1,"000004"],["OSCAR","SANTIAGO","CABACUNGAN","",8,1,"000052"],["RODOLFO","PAVO","CABACUNGAN","",8,1,"000147"],["RODRIGO","AGUSTIN","CABACUNGAN","",8,1,"000064"],["ROGER","COMLAT","CABACUNGAN","",8,1,"000067"],["ROMULO","TURUEL","CABACUNGAN","",8,1,"000063"],["TITO","CUMLAT","CABACUNGAN","",8,1,"000175"],["GERALDINE","VISORIA","CABAYA","",8,1,"000153"],["OSCAR","CABILDO","CAPILI","",8,1,"000156"],["DEXTER","URABA","COLLADO","",8,1,"000177"],["DOMINADOR","CABACUNGAN","COLLADO","",8,1,"000169"],["EMELIA","URABA","CONCEPCION","",8,1,"J7Z6GK"],["CASTORA","CABACUNGAN","CUMLAT","",8,1,"000170"],["EDITHA","BINARAO","CUMLAT","",8,1,"000113"],["FRANCISCO","SULDAN","CUMLAT","",8,1,"000201"],["GLEN","MERCURIO","CUMLAT","",8,1,"000188"],["JAYPEE","CABACUNGAN","CUMLAT","",8,1,"000167"],["JHOMARIE","BAQUILLER","CUMLAT","",8,1,"F4TJ17"],["LUCRECIA","SULDAN","CUMLAT","",8,1,"000040"],["MARIA LETICIA","SULDAN","CUMLAT","",8,1,"000140"],["SAMUEL","BINARAO","CUMLAT","",8,1,"000120"],["JOAQUIN","TAMAYO","DAGUIO","",8,1,"000194"],["JAYMAR","CAPILI","DURUIN","",8,1,"L3B2ZI"],["JULIET","CAPILI","DURUIN","",8,1,"000208"],["LILIA","SALVADOR","ESPERANZA","",8,1,"000198"],["MICHAEL","ZAPATA","EUGENIO","",8,1,"000006"],["WILFREDO","BITAMOG","FERNANDEZ","",8,1,"000165"],["ROSELYN","FIESTA","FURIGAY","",8,1,"000054"],["OMAR","ZORILLA","GAZMIN","",8,1,"000205"],["ALFREDO","BOLANIO","GUIMMAYEN","",8,1,"000213"],["MARVIN JAY","SOLDAN","NERVAR","",8,1,"43RDB9"],["GREYNOR","RABANO","PACQUING","",8,1,"000051"],["INOSENCIA","MAGUDDAYAO","PACQUING","",8,1,"000237"],["REY","RABANO","PACQUING","",8,1,"000036"],["REYNALDO","RABANO","PACQUING","",8,1,"000196"],["ROMUALDO","RABANO","PACQUING","",8,1,"000202"],["WARMIE","BANERA","PACQUING","",8,1,"A9ZZN2"],["HERMINIA","AGPOON","PAGADUAN","",8,1,"000199"],["IRENE","PACQUING","PENALVER","",8,1,"000007"],["EDUARDO","ARESTA","PILLOS","",8,1,"000242"],["MARK ANGELO","CABACUNGAN","PINEDA","",8,1,"000155"],["FERDINAND","ZORILLA","PORTOSO","",8,1,"000249"],["CATHERINE","PAGUIRIGAN","RABANO","",8,1,"000117"],["CHARITO","BITAMOG","RABANO","",8,1,"000206"],["HECTOR","SILVA","RABANO","",8,1,"000173"],["LETICIA","BITAMOG","RABANO","",8,1,"000211"],["NENITA","CABACUNGAN","RAFAEL","",8,1,"000121"],["EMMA GRACE","VILLASPIN","RAPADAS","",8,1,"9CP9P9"],["GUILLERMA","PACQUING","SANTIAGO","",8,1,"000134"],["JONATHAN","PACQUING","SANTIAGO","",8,1,"000180"],["CRESENCIA","CONCEPCION","SINGAYAN","",8,1,"000136"],["WENCESLAO","VILLAR","SINGAYAN","JR",8,1,"000124"],["CAJIE","CABACUNGAN","SOLDAN","",8,1,"LXLVDV"],["EMELITA","AFALLA","TURWEL","",8,1,"000128"],["ALVARO","MAGUDDAYAO","URABA","JR",8,1,"8HK2W9"],["EUSEBIO","NICOLAS","URABA","SR",8,1,"000240"],["JENIFERDIE","CARDENAS","URABA","",8,1,"000060"],["JULINETH","CARDENAS","URABA","",8,1,"000248"],["WEREXLYN","MAGUDDAYAO","URABA","",8,1,"000186"],["CLARIEFE","CASTRO","VILLA","",8,1,"IAN5DA"],["FERNANDO","ENRICO","VILLA","",8,1,"KJT61C"],["REMEDIOS","BARCARSE","VISORIA","",8,1,"000108"],["BERNADETTE","AQUINO","VISTA","",8,1,"000053"],["HERMINIA","CUMLAT","ZAMORA","",8,1,"000115"],["CECILIA","SINGSON","ARCE","",9,1,"000105"],["BENEDICK","CAPILI","BACULI","",9,1,"000080"],["YOLANDA","GUZMAN","CABISO","",9,1,"000172"],["EVELYN","CABUTAJE","CABRIDO","",9,1,"000002"],["FERMITO","SAQUING","CABUTAJE","",9,1,"000216"],["DESIDERIO","VERGARA","CAFIRMA","JR",9,1,"000122"],["NORA","TICA","CASIL","",9,1,"000007"],["TERESITA","MANUEL","DURUIN","",9,1,"000025"],["ALBERTO","AGUSTINO","GARCIA","JR",9,1,"000135"],["MA CONCEPCION","ADVIENTO","LOPEZ","",9,1,"000214"],["MARVIE","GEROY","LOPEZ","",9,1,"000021"],["ERNESTO","ADVIENTO","ORPILLA","",9,1,"000222"],["DOMINIC","LAGUA","PAZ","",9,1,"000211"],["RODEL","GUZMAN","SALES","",9,1,"000061"],["JACINTO","BATALLA","TAGUBA","",9,1,"000030"],["RANDY","DELOS SANTOS","BAYUBAY","",10,1,"000040"],["ROGELIO","RAMOS","BERBANO","",10,1,"000179"],["RUEL","PADER","BERBANO","",10,1,"000222"],["BETSY","PIMENTEL","BERMIJISO","",10,1,"000320"],["JOSE","RAMOS","BERMIJISO","",10,1,"000275"],["GRACE","ZIPANGAN","BURAGA","",10,1,"OP9QR9"],["NAPOLEON","BITAMOG","CABANA","",10,1,"000310"],["RAFFY","ELEJER","DE LEON","",10,1,"000354"],["ELISEO","LIBUNAO","GARCIA","",10,1,"000157"],["MILECIO","SUMAIT","GERON","SR",10,1,"000176"],["REYNALDO","TAGUIAM","GERON","",10,1,"000238"],["WILMARIE JOY","CONTILLO","PADR","",10,1,"000000"],["EDNA","PADER","PILLOS","",10,1,"000004"],["TERESITA","PILLOS","RAMOS","",10,1,"000154"],["LUZ","DELA CRUZ","SALAMERO","",10,1,"000297"],["MARJORIE","ROVERO","SALAMERO","",10,1,"000211"],["SHARON","CONEL","SALES","",10,1,"000315"],["BOROMEO","ADVIENTO","VERGARA","",10,1,"000325"],["JONNALIE","JOAQUIN","VERGARA","",10,1,"000319"],["ROMERICK","SIAZON","VERGARA","",10,1,"000163"],["JOSEPHINE","BRISTOL","VILLASPIN","",10,1,"000334"],["NELIE","GALASINAO","VILLASPIN","",10,1,"000059"],["LESLIE","DALUDADO","ANTONIO","",11,1,"ICUXVB"],["SIMPLICO","BUTAY","ASUNCION","",11,1,"000279"],["AMADOR","CARAANG","BADUA","",11,1,"000465"],["MARICEL","GERON","BANGLOY","",11,1,"000270"],["EDUARDO","BARCELLANO","CACATIAN","",11,1,"000598"],["RAFAEL","BANGLOY","CARAANG","",11,1,"000328"],["MAURO","CARAANG","CUDAL","",11,1,"000421"],["TEOFILO","GUERRA","DE LEON","",11,1,"000147"],["JOVELYN","ANGGOB","FOLLANTE","",11,1,"000616"],["LILIBETH","SUGUITAN","GARIN","",11,1,"000193"],["JOCELYN","JAVIER","GARO","",11,1,"000199"],["NOEL","BATAN","GAZMEN","",11,1,"000606"],["MERCEDES","FULLENTE","GERON","",11,1,"000526"],["RAMON","VUELTA","MACAPULAY","",11,1,"000182"],["RODENCIO","GERON","PATTUNG","JR",11,1,"QLJM7R"],["RODENCIO","NACENO","PATTUNG","",11,1,"000299"],["BENJAMINE","VERGARA","PILLOS","JR",11,1,"000573"],["ANGELITA","GARO","RAMOS","",11,1,"000219"],["JANICE","CAPILI","RUECO","",11,1,"2RDB7M"],["BENEDICTO","DELA CRUZ","BATARINA","",14,1,"000259"],["MELINDA","EDUBA","GARAZA","",14,1,"000055"],["JONATHAN","RAMOS","ANCHETA","",15,1,"000080"],["RENATO","GALANO","ANCHETA","",15,1,"000010"],["ARNEL","SUMAIT","BITAMOG","",15,1,"000158"],["CRESENCIO","SUMAIT","BITAMOG","",15,1,"000204"],["ROLANDO","CABANA","CABAYA","",15,1,"000079"],["SUSAN","UGANIZA","DELLONA","",15,1,"000171"],["AMADOR","VALERA","FIESTA","",15,1,"000153"],["RODRIGO","CABUNSE","FIESTA","",15,1,"000126"],["TERESITA","UGANIZA","FIESTA","",15,1,"000097"],["SHERWIN","LIGAD","GADO","",15,1,"000237"],["MAYNARD","LUMBOY","GANNABAN","",15,1,"000251"],["AMOR","MAGNO","GUIANG","",15,1,"000111"],["ROMULO","ABANA","GUZMAN","",15,1,"P2RHUF"],["NATIVIDAD","VISORIA","LEANO","",15,1,"000243"],["DIONICIO","MIGUEL","MINA","JR",15,1,"000210"],["REYNALDO","BINARAO","MINA","",15,1,"000112"],["FRANCISCO","VALENCIA","RAGAMAT","",15,1,"000165"],["MYRNA","FIESTA","RAMOS","",15,1,"000087"],["MARIO","ORATA","RARAS","",15,1,"RVUBRK"],["RICHARD","CASTILLO","RIGUEROS","",15,1,"000235"],["JACQUELINE","FIESTA","SALES","",15,1,"000073"],["ORLANDO","FRANDO","SALVADOR","",15,1,"000121"],["ANNIE","BITAMOG","SAPINA","",15,1,"000051"],["GENERAL GENE","AGATEP","SORITA","",15,1,"000222"],["GERUNDIO","AGATEP","SORITA","III",15,1,"000245"],["MARYLEE","DURUIN","SUGUITAN","",15,1,"000093"],["JAIME","CAINA","TABANGCURA","JR.",15,1,"000209"],["JERIC","CARDENAS","TABLAC","",15,1,"000238"],["MOISES","FIESTA","TICA","",15,1,"000208"],["AMADOR","SIA","TORRADO","",15,1,"000064"],["JOSELITO","CANCEJO","TORRADO","",15,1,"000082"],["ROGELIO","SIA","TORRADO","",15,1,"000200"],["TERESA","PASCUA","UBERITA","",15,1,"000167"],["MARLON","BALDERAMOS","UDAUNDO","",15,1,"000065"],["ALFREDO","AGUSTIN","UGANIZA","",15,1,"000119"],["ERLINDA","CASIL","UGANIZA","",15,1,"000072"],["ERICK","CERIA","VERGARA","",15,1,"000129"],["JAMES","GEROY","VILLAR","",15,1,"000090"],["ROLAND","MACAPULAY","ARESTA","",17,1,"000052"],["AMANTE","AZUL","BATAN","",19,1,"000209"],["CARLITO","CABINTI","CABILDO","",19,1,"000211"],["WARLITO","LAGOC","CALUBONG","",19,1,"000173"],["KAREN","CRISTAL","DE LEON","",19,1,"000103"],["RUDY","CAPILI","DE LEON","",19,1,"000016"],["NOEL","MINA","DELLONA","",19,1,"000032"],["THELMA","NARCISO","DELLONA","",19,1,"000086"],["RICARTE","ALVARO","EMBERNATE","",19,1,"000079"],["ROWENA","SUMAIT","GARCIA","",19,1,"000217"],["RICHARD","BACULI","IGNACIO","",19,1,"000208"],["RODEL","CALUBONG","JOVE","",19,1,"000212"],["REYNALD","MALTIZO","NORCIO","",19,1,"000159"],["JOSEPHINE","RANAY","PENALBER","",19,1,"000230"],["LEONARDO","PATINGGA","ADVIENTO","",20,1,"000399"],["ANGELA","PATINGA","AGUILAR","",20,1,"000003"],["DISSTON RHADI","LASATIN","AGUILAR","",20,1,"000324"],["DANTE","BATAN","AGUINALDO","",20,1,"000363"],["EMMANUEL","BADUA","ANTONIO","",20,1,"000015"],["ROGELIO","PATINGGA","ANTONIO","SR",20,1,"000276"],["CHARLES","REMUDARO","CABARUAN","",20,1,"000265"],["RANEL","QUE","CABARUAN","",20,1,"000366"],["RICHARD","ABAD","CABARUAN","",20,1,"000394"],["ROGER","PAGADUAN","CABARUAN","",20,1,"000077"],["REYMUNDO","ANTIPASO","MOLINA","",20,1,"000062"],["MARITES","JACOBE","PAGADUAN","",20,1,"000327"],["GINA","BARAN","PASCUAL","",20,1,"000352"],["MARIO","GONONG","PASCUAL","",20,1,"000013"],["NOMERITO","GONONG","PASCUAL","",20,1,"000353"],["RHYSS","AGUILAR","PASCUAL","",20,1,"000337"],["JOHNNY","VARILA","PATINGGA","",20,1,"000317"],["ROMEO","VARILA","PATINGGA","",20,1,"000031"],["FELISA","ANTIPASO","PORTILLO","",20,1,"000347"],["AMPARO","DUQUE","SARENAS","",20,1,"000066"],["MARSON","GREGORIO","SARENAS","",20,1,"000092"],["SHIRLEY","GREGORIO","SARENAS","",20,1,"SOSNLS"],["MARYLOU","SARENAS","TUPAS","",20,1,"A9147A"],["LINA","MANIPON","ULEP","",20,1,"000371"],["MARITES","PATINGGA","ULEP","",20,1,"000005"],["CARMELITA","BATTAD","ULEP","",21,1,"000005"],["REMY","BATTAD","ULEP","",21,1,"000287"],["BONIE","MARAVILLA","ARELLANO","",23,1,"000226"],["CAYETANO","MARAVILLA","ARELLANO","JR",23,1,"000231"],["LORENZA","TABUA","BITANGA","",23,1,"000216"],["JASPER","VENTULA","CAPILI","",23,1,"000012"],["CESAR","CABILDO","GUZMAN","JR",23,1,"000242"],["FLORDELIZA","CABILDO","GUZMAN","",23,1,"000189"],["ELBERT","BAUTISTA","MAQUERA","",23,1,"000215"],["ROY","BARTOLOME","PARINAS","",23,1,"000243"],["MARELA","BAUTISTA","ALAGAO","",24,1,"000224"],["JUANITA","BANERA","ARZADON","",24,1,"000140"],["AMADO","DOCTOLERO","BANERA","JR",24,1,"000142"],["ANGELITO","BUNAGAN","DANGA","",24,1,"000124"],["MARIA ELIZA","ARZADON","MALLARI","",24,1,"000147"],["FERDINAND","CASTRO","TABAOG","",24,1,"000229"],["RAYMUNDO","VISORIA","VILLASPIN","",24,1,"000144"],["ARSENIO JONSVILLE","PACQUING","ADDUN","",0,2,"000236"],["JEORGE","BERGONIA","AGAMATA","",0,2,"000117"],["BRYAN","ANTONIO","ANCHETA","",0,2,"000197"],["MARIA ROSA","ANTONIO","ANCHETA","",0,2,"000107"],["MERLYN","TAGUDAR","ANCHETA","",0,2,"000075"],["NELITA","DE JESUS","ANCHETA","",0,2,"000078"],["NELSON","CADUCIO","ANCHETA","",0,2,"000033"],["LYCA","LEANO","AVENIR","",0,2,"000246"],["MARIA LENY","LEANO","AVENIR","",0,2,"000149"],["ALFREDO","PACQUING","BALBUENA","",0,2,"000082"],["NELSON","PACQUING","BALBUENA","",0,2,"000086"],["ROBERT","SONICO","BALBUENA","",0,2,"994I3H"],["VIRGIL","ORPILLA","BARCELLANO","",0,2,"000001"],["MYRNA","TAMAYO","BERGONIA","",0,2,"000072"],["JAYJAY","SUMAWANG","BESA","",0,2,"000054"],["JAMES","CAPILI","CALDERON","",0,2,"000242"],["HARLY","ECHAVARI","CAPILI","",0,2,"000239"],["JOSE","DE LEON","CIELOS","JR",0,2,"000112"],["MARTIN","ALMAZAN","CIELOS","",0,2,"000089"],["CATHERINE","MUNDOC","COMPARES","",0,2,"000136"],["CATRINE DYNE","MUNDOC","COMPARES","",0,2,"000135"],["CZENDRA FAYE","MUNDOC","COMPARES","",0,2,"000137"],["GEORGE","CONSTANTINO","CORSINO","",0,2,"F9M37H"],["LOIDA","ANCHETA","CRISTOBAL","",0,2,"000121"],["REYNALD","PACQUING","CRISTOBAL","",0,2,"000126"],["ROBERT","CARAG","CRISTOBAL","",0,2,"000139"],["EDGAR","JAVIER","CUEVAS","",0,2,"000162"],["HEIDI","BUTAC","DANTE","",0,2,"000080"],["JIMMY","ARIOS","DANTE","",0,2,"000069"],["PRISCILA","GANNABAN","DANTE","",0,2,"000152"],["GEORGE","ELPEDES","DELA PENA","",0,2,"000138"],["JOSEPH","GANDAYA","DELOS SANTOS","",0,2,"000026"],["REYNOLD","GARDAYA","DELOS SANTOS","",0,2,"000247"],["TERESITA","GARDAYA","DELOS SANTOS","",0,2,"000202"],["ALFREDO","PACQUING","ESCOBAR","",0,2,"000064"],["MARILOU","ANCHETA","ESPOSO","",0,2,"000108"],["MICHELLE","PACQUING","ESTIOCO","",0,2,"000130"],["CESAR","TAGACAY","FLORES","SR",0,2,"000090"],["DANTE","TAGACAY","FLORES","",0,2,"000098"],["ANAVIC","FLORES","GALINO","",0,2,"PFSBXF"],["ALFREDO","GARO","GARDAYA","",0,2,"000103"],["ERNESTO","GARRO","GARDAYA","",0,2,"000067"],["JOMAR","PACQUING","GARDAYA","",0,2,"000101"],["JOWIE","PACQUING","GARDAYA","",0,2,"000131"],["JULIE","PACQUING","GARDAYA","",0,2,"000066"],["BENJIE","TORRES","GUIZANDA","",0,2,"000020"],["ANTONIO","PATTUNG","MARCOS","",0,2,"000008"],["CRISTELLE JOYCE","ESPOSO","MEDRANO","",0,2,"6UHK81"],["CONSTANTINE","DANTE","MUNDOC","",0,2,"000160"],["GAUDENCIA","DANTE","MUNDOC","",0,2,"000133"],["LORETO","DANTE","MUNDOC","JR",0,2,"000132"],["CORAZON","ANCHETA","NOVELO","",0,2,"32SL99"],["CECILLE","MUNDOC","OBLIGADO","",0,2,"000051"],["ARJAN","RAGUINGAN","ORMILLO","",0,2,"000056"],["HARDISON","RAGUINGAN","ORMILLO","",0,2,"000055"],["ANTERO","CIELOS","PACQUING","",0,2,"000185"],["BELLA","CATOLOS","PACQUING","",0,2,"000161"],["BONIFACIO","ORPILLA","PACQUING","",0,2,"000001"],["CARLOS","CIELOS","PACQUING","SR",0,2,"000144"],["CHRISTIAN EDWARD","ANCHETA","PACQUING","",0,2,"000024"],["CONRADO","AGUDA","PACQUING","JR",0,2,"000140"],["DANILO","AGAMATA","PACQUING","",0,2,"000102"],["FEOMIE","CORPUZ","PACQUING","",0,2,"000073"],["FLORANTE","DUQUE","PACQUING","",0,2,"000092"],["FREDELITO","ORPILLA","PACQUING","",0,2,"000128"],["HENRY","AGAMATA","PACQUING","",0,2,"000154"],["JONATHAN","GANGOB","PACQUING","",0,2,"000153"],["JUDITH","PASCUAL","PACQUING","",0,2,"000104"],["LETICIA","CALLO","PACQUING","",0,2,"000124"],["LOLITA","ARZADON","PACQUING","",0,2,"9994K8"],["MANUEL","URUA","PACQUING","",0,2,"000083"],["MARIA","RAROGAL","PACQUING","",0,2,"000158"],["MARIO","UROA","PACQUING","",0,2,"000099"],["MARK JHUNE","FLORES","PACQUING","",0,2,"RGSPF9"],["MYLYN","RIOCA","PACQUING","",0,2,"95NMU4"],["ROBERT","CABAG","PACQUING","",0,2,"000081"],["ROGELIO","URUA","PACQUING","",0,2,"000068"],["VERGEL","CACHO","PACQUING","",0,2,"000001"],["CLARISA","MUNDOC","PASCUAL","",0,2,"000134"],["IVY","DANTE","PASCUAL","",0,2,"000120"],["ROBERTO","VENTULA","PERALTA","",0,2,"000116"],["GUILBERT","BINERATO","RAGUINGAN","",0,2,"000057"],["JAYSON","ANCHETA","RAGUINGAN","",0,2,"000249"],["JOHNY","BENERATO","RAGUINGAN","",0,2,"000105"],["JULIUS","ANCHETA","RAGUINGAN","",0,2,"000250"],["CHRISTIAN JAY","BANERA","RECOLIZADO","",0,2,"000229"],["EDGAR","QUINTOS","SALEM","",0,2,"000063"],["JUDY","PINON","TABANGCURA","",0,2,"000084"],["REMIGIA","PINON","TABANGCURA","",0,2,"000093"],["FELIVITA","DANTE","TAGAPAN","",0,2,"000145"],["EDGAR","PACQUING","TAGUDAR","JR",0,2,"O8OIAO"],["CHRISTOPHER","MACASADDU","TEJANO","",0,2,"Z7PO1P"],["FLOMARIE","CACHO","TEJANO","",0,2,"000243"],["FLORENDO","MACASADDU","TEJANO","JR",0,2,"000097"],["MARIE FLOR","CACHO","TEJANO","",0,2,"000244"],["ROSALINDA","SUBONG","TEJANO","",0,2,"000151"],["EZYL VER","AYAP","TOLENTINO","",0,2,"000113"],["CATHERINE","DE OCAMPO","VENTURA","",0,2,"DLLWGA"],["VICENTE","SALEM","VENTURA","",0,2,"000095"],["GLORIA","RAGUINGAN","SONIDO","",1,2,"TD31H8"],["JAYSON","BARIBAD","ABARA","",2,2,"000233"],["JIMMY","BARIBAD","ABARA","",2,2,"000019"],["LUIS","BARIBAD","ABARRA","",2,2,"000167"],["JAMES","TEJANO","ACEDO","",2,2,"000412"],["IMELDA","AMABA","AGAMATA","",2,2,"000089"],["ROGER","GALIZA","AGGALOT","",2,2,"000203"],["SHIRLEY","GALIZA","AGGALOT","",2,2,"000206"],["ARTEMIO","ORPILLA","ALUAN","",2,2,"000033"],["VERONICA","DALUDADO","ALUAN","",2,2,"000061"],["ESTRELLA","BARIBAD","AMABA","",2,2,"000044"],["JERRY","GARAN","ARAGO","",2,2,"000224"],["SONIA","MIGUEL","ARAGO","",2,2,"000002"],["JEFFERSON","SONIDO","ARTATES","",2,2,"000304"],["EDMUNDO","PARINAS","ARZADON","",2,2,"000339"],["MARIBEL","BASSIG","AWINGAN","",2,2,"000228"],["JANETTE","SONIDO","BAGAIN","",2,2,"Z8T5Y3"],["CORAZON","GARCIA","BASILIO","",2,2,"000014"],["BENITO","SUGUITAN","BERGONIA","",2,2,"000090"],["CAROLYN","ELEJER","BERGONIA","",2,2,"000218"],["FRANCISCO","RAMOS","BERGONIA","",2,2,"000198"],["NATHANIEL","TEJANO","BERGONIA","",2,2,"000355"],["RICARDO","RAMOS","BERGONIA","",2,2,"000280"],["RODOLFO","SUGUITAN","BERGONIA","",2,2,"000344"],["DENNIS","SATUMBA","BORDEY","",2,2,"000360"],["CRISTINA","LUMABAO","BUMANGLAG","",2,2,"000060"],["GINALYN","BABAS","BUMANGLAG","",2,2,"000400"],["MODESTO","AGTUCA","BUMANGLAG","",2,2,"000376"],["SHEILA","TEJANO","BUMANGLAG","",2,2,"000067"],["WENIE","JARANILLA","BUMANGLAG","",2,2,"000258"],["BELLA","AGAMILLA","CABAG","",2,2,"000251"],["DELIA","BERGONIA","CABAG","",2,2,"000257"],["EDMAR","SOLIMAN","CABAG","",2,2,"000075"],["LOIDA","FLORENTINO","CABAG","",2,2,"000282"],["MILAGROS","URUA","CABAG","",2,2,"000317"],["ROMEL","BERGONIA","CABAG","",2,2,"000046"],["ROUEL","BERGONIA","CABAG","",2,2,"000326"],["TERESITA","TEJANO","CABAG","",2,2,"000316"],["DIADEMA","VIDAD","CALDERON","",2,2,"000082"],["JOCELYN","NATIVIDAD","CALDERON","",2,2,"000283"],["MARK","DELOS SANTOS","CALDERON","",2,2,"000018"],["PRINCES","DELOS SANTOS","CALDERON","",2,2,"000017"],["ROLAND","DELOS SANTOS","CALDERON","",2,2,"000019"],["RUBEN","FLORES","CALDERON","",2,2,"000115"],["CHEYSERR","GARAN","CALUMAG","",2,2,"000367"],["DOMINADOR","DALUDADO","CAPILI","",2,2,"000013"],["EDWARD","PAILANO","CAPILI","",2,2,"9ODMPB"],["JEREMIL","BERGONIA","CAPILI","",2,2,"000113"],["JHERIC","POBLETE","CAPILI","",2,2,"000347"],["JOEL","CORPUZ","CAPILI","",2,2,"000413"],["JOJO","DALO","CAPILI","",2,2,"000343"],["JONASAN SAMUEL","BERGONIA","CAPILI","",2,2,"000298"],["LINDA","BERGONIA","CAPILI","",2,2,"000197"],["MANUELITO","MARTIREZ","CAPILI","",2,2,"000007"],["MELINDA","DALUDADO","CAPILI","",2,2,"000084"],["REGINA","PAYLANO","CAPILI","",2,2,"000215"],["RODEL","POBLETE","CAPILI","",2,2,"000295"],["RONA","BALISI","CAPILI","",2,2,"000285"],["WILMA","DALUDADO","CAPILI","",2,2,"000129"],["ALFREDO","VALIENTE","CARDENAS","",2,2,"EOZLST"],["ANGELITA","ANCHETA","CARDENAS","",2,2,"000168"],["ARNEL","ANCHETA","CARDENAS","",2,2,"000186"],["NELDA","DALO","CARDENAS","",2,2,"000411"],["NORMAN","BANIQUED","CASTILLO","",2,2,"000267"],["DENNIS","PADUA","CORPUZ","",2,2,"000045"],["JAYSON","ANCHETA","CORPUZ","",2,2,"000030"],["JIMY","PADUA","CORPUZ","",2,2,"000105"],["VIRGINIA","PADUA","CORPUZ","",2,2,"000069"],["LEAH","LIMBO","CORREA","",2,2,"000263"],["NOLI","PERALTA","DAGUIO","",2,2,"000219"],["ASUNCION","CAPILI","DALO","",2,2,"000195"],["CECILIA","BAPTISTA","DALO","",2,2,"000229"],["ELISA","PARAYO","DALO","",2,2,"000136"],["FELISA","CAPILI","DALO","",2,2,"000057"],["MAHALALEL","BATUGAL","DALO","",2,2,"000015"],["REYMUNDO","BERGONIA","DALO","",2,2,"000031"],["ROMULO","DURUIN","DALO","",2,2,"000262"],["CORAZON","GARAN","DALUDADO","",2,2,"000015"],["MYRNA","MACANANG","DALUDADO","",2,2,"000076"],["SUSANA","TABIOLO","DALUDADO","",2,2,"000199"],["RICKY","BOLIVAR","DE OCAMPO","",2,2,"000058"],["VINA","ASEYO","DEL PILAR","",2,2,"000175"],["JUN","MAGGAY","DEL ROSARIO","",2,2,"000237"],["DOMINGO","QUINTO","DIAZ","",2,2,"000357"],["JEREMIAS","AGUDO","DULDULAO","",2,2,"000286"],["THELMA","BATTAD","DUQUE","",2,2,"000269"],["NESTOR","AQUINO","ESPEJO","",2,2,"000307"],["ALDERSEN","INGAN","ESTEBAN","",2,2,"000310"],["ANASTACIO","SUGUITAN","FLORENTINO","",2,2,"000220"],["AVELINA","RAMOS","FLORENTINO","",2,2,"000335"],["CLARIES","RAGUINGAN","FLORENTINO","",2,2,"000273"],["DANILO","DAGUIO","FLORENTINO","JR",2,2,"000235"],["JUDELYN","AGBAY","FLORENTINO","",2,2,"000391"],["EVELYN","UROA","GARAN","",2,2,"000079"],["GENOVEVO","URUA","GARAN","",2,2,"000346"],["NANCY","UROA","GARAN","",2,2,"000387"],["ROBERTO","DE GUZMAN","GAUDIA","",2,2,"000188"],["HAMAIDA","CORPUZ","GUZMAN","",2,2,"UCYEX7"],["RACHEL","RAZA","HINTACUTAN","",2,2,"000161"],["ALMIRANTE","CUBITA","LAGUC","",2,2,"000156"],["HERMINIA","RICARDO","LIBRERO","",2,2,"000382"],["IRINEO","BANGLOY","LIMBO","",2,2,"000272"],["ROSELYN","PAYLANO","MALDEPENA","",2,2,"000034"],["ROMULO","BERGONIA","MARINAS","",2,2,"000231"],["TEOFILO","ALUAN","MARINAS","",2,2,"000005"],["TERESITA","CAPILI","MARINAS","",2,2,"000200"],["JAY","NAZARENO","MASCARINAS","",2,2,"000123"],["CAROL","MARINAS","MONTESINES","",2,2,"000245"],["NIDA","UDAUNDO","NICOLAS","",2,2,"000009"],["ROWENA","MIGUEL","OBA","",2,2,"000394"],["LUZVIMINDA","LAZO","OLAES","",2,2,"000337"],["JOSEPHINE","DALUDADO","ORATA","",2,2,"000178"],["ANALYN","BALBAG","ORPILLA","",2,2,"000022"],["LOUIE","OBIAS","ORTINERO","",2,2,"000085"],["AURELIO","BARIBAD","PAILANO","",2,2,"000022"],["CELESTINA LUMEN","PRESTO","PAJARILLO","",2,2,"000080"],["HADJI","PRESTO","PAJARILLO","",2,2,"000130"],["FELISA","AGGALOT","PAYLANO","",2,2,"000329"],["RENE","PITOGO","PAYLANO","",2,2,"000274"],["CARMELITA","LIBAN","PERALTA","",2,2,"000001"],["EDMAR","LIBAN","PERALTA","",2,2,"000208"],["PEDRO","LIBUNAO","PICHAY","",2,2,"000349"],["JOSEPHINE","APOSTOL","RABANG","",2,2,"000078"],["NORMAN FRED","CAPILI","RAGUINGAN","",2,2,"000415"],["APOLONIO","ARELLANO","RAMOS","",2,2,"000302"],["HAROLD","SUGUITAN","RAMOS","",2,2,"000308"],["JANE","SUGUITAN","RAMOS","",2,2,"000171"],["MARIA","RICARDO","RAMOS","",2,2,"000377"],["MARIANO","UNANA","RAMOS","",2,2,"000375"],["MARICON","CAPILI","RAMOS","",2,2,"000294"],["MARILYN","SONIDO","RAMOS","",2,2,"000306"],["TEDDY","MAGULOD","RAMOS","",2,2,"000405"],["ELISEO","VIERNES","RAZA","",2,2,"000159"],["HERBERT","RICARDO","RAZA","JR",2,2,"000247"],["HILDA","GARAN","RENDON","",2,2,"000100"],["CARISSA MAE","SONIDO","REYNOSO","",2,2,"000029"],["ROBERT","CORPUZ","RICARDO","",2,2,"000049"],["NELISSA","BALBUENA","RIOCA","",2,2,"000408"],["RICHMOND","BASSIG","RIVERA","",2,2,"F3Q9OH"],["LERMA","SONIDO","SECUGAL","",2,2,"000351"],["BELIO","TEJANO","SONIDO","",2,2,"000222"],["CARLO","FLORENTINO","SONIDO","",2,2,"000196"],["CARMELITA","RAMOS","SONIDO","",2,2,"000101"],["EDMELYN","MERCADO","SONIDO","",2,2,"000132"],["JEA","RAGUINGAN","SONIDO","",2,2,"000353"],["KENNETH","CABAG","SONIDO","",2,2,"JKWLZV"],["MANUELA","PACQUING","SONIDO","",2,2,"000332"],["MARVIN","CAPILI","SONIDO","",2,2,"000324"],["MELINDA","CABARONG","SONIDO","",2,2,"000322"],["ROSEMARIE","DUQUE","SONIDO","",2,2,"000104"],["ZENAIDA","CABATU","SONIDO","",2,2,"000323"],["ANALIZA","TEJANO","SUGUITAN","",2,2,"000369"],["ELMER","DOMINGO","SUGUITAN","",2,2,"000041"],["MARCELINO","LIBII","SUGUITAN","",2,2,"000190"],["ROMEL","QUESTIN","SUGUITAN","",2,2,"000358"],["EDMUND","APOSTOL","TEJANO","",2,2,"000407"],["ENICIA","FLORENTINO","TEJANO","",2,2,"U9DUVJ"],["HERMINIGILDO","VERZOLA","TEJANO","",2,2,"000037"],["JULIANA","BERGONIA","TEJANO","",2,2,"000207"],["JUNEL","DURUIN","TEJANO","",2,2,"000083"],["LEONILA","PRESTO","TEJANO","",2,2,"000050"],["NARLYN","SUGUITAN","TEJANO","",2,2,"000334"],["NOEL","DURUIN","TEJANO","",2,2,"MRLF65"],["VISITACION","RAMOS","TEJANO","",2,2,"000287"],["ROLANDO","BANIAGA","TUMBALI","",2,2,"000139"],["JACKY","ALUAN","UROA","",2,2,"000388"],["MARITES","AMORES","UROA","",2,2,"000406"],["ALEJANDRO","PASCUA","URUA","",2,2,"000264"],["BETTY","GARCIA","URUA","",2,2,"PA4QL9"],["EMIE","COLLADO","URUA","",2,2,"000173"],["NICANOR","PASCUA","URUA","",2,2,"000279"],["OSCAR","DAGUIO","URUA","",2,2,"000210"],["ANGELYN","TEJANO","VALIENTE","",2,2,"000112"],["AIKO","NACES","ANCHETA","",6,2,"000443"],["REMA JOYCE","CALDERON","ANCHETA","",6,2,"3FR8F9"],["MARK SHERWIN","MABBORANG","ARIOS","",6,2,"000274"],["EDMUND","PAYLANO","BAINGAN","",6,2,"000141"],["DEMETRIO","ORPILLA","BARIBAD","",6,2,"000182"],["GERONIMO","DULDULAO","BARIBAD","",6,2,"000121"],["MELY","MALAPERA","BUMAGAT","",6,2,"000139"],["BENITO","SIMANGAN","CORPUZ","",6,2,"000125"],["RENIGIE","NOQUE","CORPUZ","",6,2,"000419"],["ARNOLD","CIELOS","DURAN","",6,2,"000250"],["JOWIE","CORPUZ","GARCIA","",6,2,"000083"],["RENATO","CORPUZ","GARCIA","",6,2,"000149"],["LORENA","RUBAC","PASCUAL","",6,2,"000134"],["JAY-AR","BAWAT","RAMOS","",6,2,"1XBKJO"],["BENITO","BUMANGLAG","RUBAC","",6,2,"000153"],["JENIFFER","DE LEON","SIMANGAN","",6,2,"000464"],["OSCAR","DELACRUZ","SIMANGAN","",6,2,"000350"],["ROGER","ADVIENTO","SIMANGAN","",6,2,"000245"],["RONALD","BUMANGLAG","SIMANGAN","",6,2,"000238"],["ANITA","ANCHETA","VALLESPIN","",6,2,"000287"],["IMELDA","SIMANGAN","VILLANUEVA","",6,2,"000267"],["ROBELYN","VISTA","BACULI","",12,2,"000053"],["EVANGELINE","BUCO","CABILDO","",12,2,"000087"],["JOE","DANTE","DURUIN","",12,2,"000293"],["ARTEMIO","RENDON","LORETO","JR",12,2,"000280"],["CRESENCIA","BERNALES","QUEZADA","",12,2,"000051"],["VANESSA","CABILDO","VERBO","",12,2,"000302"],["PHILIPP","DULDULAO","AGTUCA","",14,2,"000104"],["NELIA","RELOMEN","AGUINALDO","",14,2,"000240"],["REX","GONONG","BATARINA","",14,2,"000097"],["LENIE","OMBOY","BERGONIA","",14,2,"000026"],["CHITA","AGTUCA","BERMUDO","",14,2,"000004"],["HENARIO","ABUGAN","CABEZA","",14,2,"000035"],["ALBERT","PARINAS","CAGAWAN","",14,2,"000050"],["FRANCISCO","VALIENTE","CARDENAS","",14,2,"000036"],["OSWALD","PASCUAL","DELA PENA","",14,2,"000113"],["DON","TOBIAS","DIMAYUGA","",14,2,"000047"],["JOHN","BARCARSE","DURUIN","",14,2,"000063"],["RODOLFO","CAPILI","DURUIN","",14,2,"000237"],["RUENA FATIMA","MAGLAY","ELPEDES","",14,2,"000053"],["JULITA","CORPUZ","LAGOC","",14,2,"000229"],["JAYLORD","DULDULAO","LEONILO","",14,2,"000233"],["RICKY","AMPATIN","MAGLAY","",14,2,"000043"],["DOMINADOR","CONTILLO","PASCUAL","",14,2,"000124"],["WILSON","AGTUCA","PASCUAL","",14,2,"000258"],["FELICITAS","AYUDAN","SALAMERO","",14,2,"000128"],["JOYCY","CABRERA","SALVA","",14,2,"000007"],["LAILANIE","SEBASTIAN","SOLIMAN","",14,2,"BRNN35"],["EVANGELINE","CAPILI","TOBIAS","",14,2,"5IXU59"],["NOEL","AYUDAN","VALIENTE","",14,2,"000266"],["RENATO","CASTILLO","VALIENTE","",14,2,"000009"],["ELVIRA","DELA CRUZ","VERZOLA","",18,2,"000104"],["ANALENE","CAPILI","BALUNSAT","",23,2,"ECYSS9"],["ZENAIDA","NACENO","BORDEY","",23,2,"000122"],["AQUILINO","PASCUAL","CAPILI","",23,2,"000184"],["CHRISTIAN KING","MALANA","CAPILI","",23,2,"JWKYRN"],["EDWIN","PARINAS","LIGAD","",23,2,"000153"],["JOEDEL","BITANGA","SABINIANO","",23,2,"000283"],["MARCELINA","ALVIAR","SABINIANO","",23,2,"000001"],["LUCENA","MORGADO","SOLANCHO","",23,2,"000017"],["ILARDE","CAPILI","VENTULA","",23,2,"000006"],["JOEMER","CABUTAJE","DUMAPAL","",12,2,"000271"],["MICHELLE","CABILDO","GERON","",12,2,"000304"],["JOHN","ELEJER","PILLOS","",12,2,"000270"],["RICKY","ELEJER","PILLOS","",12,2,"000277"],["WILMA","QUEZADA","PILLOS","",12,2,"000115"],["JOEY","AYUDAN","ABUGAN","",14,2,"000037"],["PEDRO","AYUDAN","ABUGAN","",14,2,"000049"],["CHONA","DELA PENA","AGLUGUB","",14,2,"000107"],["JOSE","DELEON","AGTUCA","",14,2,"000103"],["SATURNINO","LLAPITAN","AGTUCA","JR",14,2,"000102"],["WILLIE","DOMINGO","AGTUCA","",14,2,"000068"],["MARIBEL","BARTOLOME","AGUADA","",14,2,"000084"],["FILOMENA","ABUGAN","ALILAM","",14,2,"000241"],["GARY","BARIBAD","AYUDAN","",14,2,"000080"],["ARNEL","GUNONG","BATARINA","",14,2,"000195"],["JOEL","CASTILLO","BATUYONG","",14,2,"000085"],["RENATO","DELOS SANTOS","BATUYONG","",14,2,"000077"],["RODRIGO","DELOS SANTOS","BATUYONG","",14,2,"000086"],["VENUS","DURUIN","BATUYONG","",14,2,"000057"],["ESMERALDA","BARADI","BITAMOG","",14,2,"000112"],["JUAN","CABILDO","BITAMOG","JR",14,2,"000100"],["CHARITO","TAGUPA","BRUNILI","",14,2,"000188"],["BEATRIZ","MAGLAY","CABRERA","",14,2,"000217"],["JAYSON","SOMERA","CABRERA","",14,2,"000271"],["FELIMON","MAGLAY","CARDENAS","",14,2,"000150"],["NELSON","LAGOC","DALEJA","",14,2,"000187"],["MAGDALENA","AGUADA","DE LEON","",14,2,"000011"],["FILOMENA","PASCUAL","DELA PENA","",14,2,"000231"],["JACQUELINE","MAGLAY","DELA PENA","",14,2,"000067"],["NOEL","ELPEDES","DELA PENA","",14,2,"000001"],["RAQUELINA","DELA CRUZ","DELA PENA","",14,2,"000120"],["DOMINGO","BITANGA","DULDULAO","",14,2,"000022"],["ELENA","AGUADA","DULDULAO","",14,2,"000075"],["LARRY","MACUGAY","DURUIN","",14,2,"000024"],["ALFONSO","CIDILLA","ELPEDES","JR",14,2,"000065"],["REGINA","DE LEON","ELPEDES","",14,2,"000070"],["JESUSANA","ELPEDES","FLORES","",14,2,"000083"],["ZENAIDA","TOBIAS","GENTIZON","",14,2,"000096"],["VISITACION","CABRERA","MAGALLONES","",14,2,"000017"],["FRANZ","BORDEY","MAGLAY","",14,2,"000265"],["ROLLY","AMPATIN","MAGLAY","",14,2,"000218"],["YOLANDA","CABRERA","MAGLAY","",14,2,"000092"],["JULIUS","PARINAS","SIAGAN","",14,2,"000227"],["JESSIE","DURUIN","TOBIAS","",14,2,"000238"],["JULIUS","CAPILI","TOBIAS","",14,2,"000114"],["PABLO","JOSE","TOBIAS","",14,2,"000243"],["PEDRO","BUENAVISTA","TOBIAS","",14,2,"000025"],["ROMEO","ELPEDES","URSULUM","JR",14,2,"000071"],["BELLA","CABRERA","VILLANUEVA","",14,2,"000095"],["RICHARD","BORDEY","ACUNA","",23,2,"000018"],["RODEL","BORDEY","ACUNA","",23,2,"000224"],["LOUET","PARINAS","ARELLANO","",23,2,"000086"],["EDNA","CAPILI","BITANGA","",23,2,"000137"],["ROMEO","PRODINSYANO","BORDEY","",23,2,"000282"],["RONALYN","CAPILI","BORDEY","",23,2,"000141"],["DEO","AQUINO","CAPILI","",23,2,"000217"],["JONATHAN","MEDICO","CAPILI","",23,2,"V5PVXR"],["LOURDITA","CANAPI","CAPILI","",23,2,"000016"],["ROMEO","OLLER","DE MESA","",23,2,"000221"],["GAUDENCIO","APIL","GUIMMAYEN","",23,2,"000038"],["MARIANO","NATIVIDAD","GUIMMAYEN","",23,2,"000035"],["REBECCA","LIGAD","MALANA","",23,2,"000175"],["JAMES","SIBAL","MARINAS","",23,2,"000075"],["RODERICK","VILLASPIN","MENOR","",23,2,"000229"],["AURORA","CAGUIAT","OLLER","",23,2,"000017"],["MERLYN","MASAN","OLLER","",23,2,"000251"],["SAMUEL","BATUGAL","OLLER","",23,2,"000195"],["VILLAMOR","CAPILI","REBULTAN","",23,2,"000234"],["JEFF","BORDEY","SABINIANO","",23,2,"PJE2O3"],["RICARTE","SOLIVEN","SABINIANO","",23,2,"000256"],["ROBIN","PARINAS","SABINIANO","",23,2,"000015"],["RODAH","CORPUZ","SABINIANO","",23,2,"000152"],["NANETTE","PARINAS","TAGUIAM","",23,2,"000002"],["AVELINA","LEONILLO","VENTULA","",23,2,"000213"],["LORNA","GUIMMAYEN","VENTULA","",23,2,"000214"],["MERRY JEAN","PILATON","VERGARA","",23,2,"000235"],["JENIFER","TABUA","VILORIA","",23,2,"000021"],["JOHNY","TABUA","VILORIA","",23,2,"000202"],["SATURNINO","CAPILI","VILORIA","",23,2,"000136"],["ROMEL","AMABA","AGATAMA","",0,3,"000004"],["MIRIAM","TIBURCIO","ANCHETA","",0,3,"000115"],["GERALD","MENDOZA","PACQUING","",0,3,"000155"],["JOEL","ARZADON","PACQUING","",0,3,"000127"],["LORIE ANN","PARCIA","PACQUING","",0,3,"EC1ZN9"],["NOEL","ARZADON","PACQUING","",0,3,"000129"],["BERNARDINO","CORSINO","PASCUAL","",0,3,"7D2TME"],["JOSEPH","RIANSALES","REJANO","",0,3,"000251"],["JAYMOND","SAGALA","VARGAS","",0,3,"000110"],["JOAN","BATARINA","VENTURA","",0,3,"000163"],["EUGENIO","GARAN","AQUINO","",2,3,"000250"],["NEMILYN","DELA CRUZ","CAPILI","",2,3,"000009"],["MAGNO","UANANG","FLORENTINO","",2,3,"000008"],["MARISSA","NAMACOT","FLORENTINO","",2,3,"000395"],["AIDA","SACOBO","SONIDO","",2,3,"VZYKOD"],["LORNITA","VALIENTE","TAPULAO","",2,3,"000138"],["BRIGIT","RIOCA","TERNORA","",2,3,"000028"],["ALFREDO","MARTIN","ANTONIO","",3,3,"000072"],["LEO-MER","RAMILO","BAL-UT","",3,3,"000317"],["REYNALDO","CABAUATAN","MAMBA","",3,3,"000218"],["WILFREDO","ESCALO","MARTIN","",3,3,"000252"],["BOBBY","AGUDERA","PAVO","",3,3,"000331"],["LANIE","LORETO","VITAL","",3,3,"000008"],["FRANKLIN","DE GRACIA","VUELTA","",3,3,"000254"],["PAULINA","SALAZAR","AGBULOS","",4,3,"000161"],["RANDY","SALAZAR","BACULI","",4,3,"000256"],["ELENA","PIZARRO","DURUIN","",4,3,"000156"],["NANCY","RAMOS","GARCIA","",4,3,"000169"],["DOLORES","TAGUIAM","MARTIREZ","",4,3,"000348"],["EVELYN","TAGUIAM","MARTIREZ","",4,3,"000347"],["ANTONIO","PINION","MILLARE","",4,3,"000138"],["JEAN","CARANGIAN","MUNCADA","",4,3,"000315"],["AMELIA","PINON","PALLOC","",4,3,"000325"],["RANDY","PAGUIRIGAN","PINON","",4,3,"5Q2P6D"],["VISITACION","BELEN","SIAZON","",4,3,"000204"],["MARVIE","PADILLA","ZAPATA","",4,3,"000296"],["TEDDY","SEPUESCA","ACBANG","SR",5,3,"000292"],["MARK DAREL","MANGLAPUS","ADVIENTO","",5,3,"000315"],["MELVIN","TUMAMAO","AGUINALDO","",5,3,"000039"],["JING CLAIRE","HERNANDEZ","ASUNCION","",5,3,"000049"],["JOCELYN","SIRIBAN","BACULI","",5,3,"000151"],["HERMINIA","BALBUENA","BOSE","",5,3,"000043"],["EMERALPH","CABILDO","BUENO","",5,3,"000374"],["NOVA","FELIX","BUTAY","",5,3,"000299"],["JURLIE","ANCHETA","CABANADA","",5,3,"000072"],["DANIEL","MANGLAPUS","CUDAL","",5,3,"000337"],["INOCENCIO","MANGLAPUS","CUDAL","",5,3,"000313"],["MARILYN","PULIDO","DUQUE","",5,3,"000207"],["MELVIN","AGUILAR","GANNABAN","",5,3,"000082"],["RODERICK","ANTONIO","MANGLALLAN","",5,3,"000124"],["ESTRELITA","SALES","MENDOZA","",5,3,"000005"],["FLORDELIZA","TUMPAP","PANTALEON","",5,3,"000354"],["RONALD","DANIEL","REYES","",5,3,"000257"],["ROBERTO","MACAPULAY","SALAZAR","",5,3,"000323"],["CECILIA","DAQUIS","TAGUIAM","",5,3,"000325"],["MARK RAFAEL","DAGUIANG","TUMPAP","",5,3,"000107"],["RHODELIO","DANIEL","TUMPAP","",5,3,"000020"],["IRENE","SOLIS","ANCHETA","",6,3,"000268"],["PEDIE","SAYO","ANCHETA","",6,3,"000307"],["OLIFER","AGUSTIN","ARIOS","",6,3,"000184"],["ANGELO","PAMITTAN","BACULI","",6,3,"000348"],["JOHMAR","GALISA","BARIBAD","",6,3,"000187"],["PRIMITIVO","CORPUZ","BARIBAD","JR",6,3,"000176"],["ELANA","BUMACAT","BAYUBAY","",6,3,"000013"],["ELENA","BUMAGAT","BAYUBAY","",6,3,"000342"],["JANE","PALANGOY","CARODAN","",6,3,"000305"],["MARYLINE","CATOLOS","CONAG","",6,3,"000404"],["ELIMAR","MABBORANG","GALIZA","",6,3,"000008"],["NIXON","DANGIWAN","MERIN","",6,3,"000023"],["EVA","PASCUAL","PADILLA","",6,3,"000005"],["ROSEMARIE","ALCANTARA","PADILLA","",6,3,"000004"],["BUENA","BAYUBAY","RAMOS","",6,3,"000260"],["FILOMENA","BUMANGLAG","RAMOS","",6,3,"000462"],["FLORDELYN","BAQUIRAN","RAMOS","",6,3,"000336"],["AILEEN","PASCUA","RUBAC","",6,3,"000313"],["JENNIFER","ESPANTO","ARESTA","",7,3,"000443"],["ANGELITA","BANERA","BORDEY","",7,3,"000202"],["MITCHU","MOLINA","BRITOS","",7,3,"000576"],["JERRY","OLANDES","BUCO","",7,3,"000099"],["MERCY","OPENA","CANTIL","",7,3,"000010"],["ROMEL","ALABON","CATRIZ","",7,3,"000007"],["ALBERTO","DELOS SANTOS","DUQUE","",7,3,"000197"],["JERICO","JACOBE","ENRIQUEZ","",7,3,"000021"],["SONIA","PATTUNG","FONTANILLA","",7,3,"000547"],["ROMEO","PAGUIRIGAN","GOZE","",7,3,"000080"],["ROY","PAGUIRIGAN","GOZE","",7,3,"000096"],["JERRY","APOLONIO","MENDOZA","",7,3,"000431"],["ANITA","PILLOS","MOLINA","",7,3,"000584"],["EVANGELINE","MARCOS","PAAT","",7,3,"000205"],["LORNA","CABILDO","PAAT","",7,3,"P3W15A"],["HAROLD","ESPRESCION","PATTUNG","",7,3,"000539"],["EDITHA","ARESTA","PILLOS","",7,3,"000073"],["EDUARD","GUZMAN","PIMENTEL","",7,3,"000489"],["JESUS","ESPANTO","RAVELO","JR",7,3,"000635"],["DARIO","BERBANO","SABAL","",7,3,"000193"],["LEVY","DEPOSITARIO","SEPTIMO","JR",7,3,"000473"],["BENJAMIN","SAPINA","SORITA","JR",7,3,"000515"],["PRIITIVA","PATTUNG","SURIO","",7,3,"000543"],["AVELINA","SALVADOR","BARCELLANO","",8,3,"000161"],["JULIUS","FLORES","BOLANIO","",8,3,"000102"],["CATHERINE","BUNED","CABACUNGAN","",8,3,"000107"],["RICHARD","GRATE","CABACUNGAN","",8,3,"000106"],["ROVELYN","CABACUNGAN","DUQUE","",8,3,"000187"],["EUFRONIO","ALABON","GUIMMAYEN","",8,3,"000189"],["MARRY JANE","SIABABA","LORENZO","",8,3,"AQGVQP"],["GEORGIE","CUMLAT","PACQUING","",8,3,"000142"],["MARLON","ANDRES","PAGADUAN","",8,3,"000084"],["MARINA","MUNES","SALAS","",8,3,"000192"],["MYRA","GUIMMAYEN","TOLENTINO","",8,3,"000200"],["CLARITA","CASTRO","VILLA","",8,3,"000168"],["TERESITA","DELOS SANTOS","ARIOLA","",9,3,"000043"],["FREDERICK","NUCA","CENTENO","",9,3,"000088"],["MARJON DEE","GONZALES","DURUIN","",9,3,"000113"],["DIONICIA","BELLEZA","ORPILLA","",9,3,"000160"],["JUAN","VILLASPIN","PADILLA","SR",9,3,"000138"],["ELISEO","CABUTAJE","SORITA","",9,3,"000023"],["ROMEO","BITAMOG","TABAYAN","",9,3,"000027"],["ELVERGINE","CUDAL","ALEJON","",10,3,"000256"],["VENUS","CARIAGA","CABLING","",10,3,"000358"],["PHILIP","COLLADO","FLORIA","",10,3,"000294"],["EDMUND","LIBUNAO","GARCIA","",10,3,"000171"],["LERRY","PADER","PILLOS","",10,3,"000336"],["LOLITA","TERNORA","SALES","",10,3,"000183"],["FLORENDO","GUZMAN","TAPULAO","",10,3,"000166"],["MILAGROS","PAAT","VILLASPIN","",10,3,"000158"],["LUZVIMINDA","SOLIVEN","ADRIANO","",11,3,"000011"],["EDNA","PINEDA","BALOT","",11,3,"000189"],["CLARITA","NACENO","BARLISO","",11,3,"000410"],["ELVIRA","CASAY","BUTAY","",11,3,"000434"],["TERESITA","PENALBER","BUTAY","",11,3,"000024"],["LINDA","BUTAY","CADUCIO","",11,3,"000245"],["LIZA","BUTAY","CADUCIO","",11,3,"000437"],["ELSIE","CUDAL","CARAANG","",11,3,"000312"],["LORETO","PAGADUAN","CARAANG","SR",11,3,"000428"],["NELSON","MACAPULAY","CASAY","",11,3,"000600"],["JOSEPHINE","PENALBER","CENTENO","",11,3,"000379"],["MILAGROS","RAMOS","CRISTAL","",11,3,"000286"],["WILY","DURUIN","DANIEL","",11,3,"000141"],["FERMIN","VERSOLA","DE LEON","",11,3,"000144"],["ESTRELLA","CUDAL","GARAN","",11,3,"000519"],["KIDMORO","BANGLOY","GONZALES","",11,3,"000326"],["ARNIEL","LARGO","LACORTE","",11,3,"000298"],["MARILYN","PULIDO","MACAPULAY","",11,3,"000123"],["REYNALYN","GONZAGA","PAGADUAN","",11,3,"000213"],["RONIE","MACAPULAY","PAGADUAN","",11,3,"000102"],["GILBERT","BATAN","REYES","",11,3,"000212"],["LUCRECIA","GERON","TUMBALI","",11,3,"000042"],["ROMULO","MACAPULAY","YAGO","",11,3,"000520"],["CLARITA","LOZANO","ARESTA","",12,3,"000338"],["SONY","VERBO","BACUNOT","",12,3,"000349"],["RONALD","PILLOS","DURUIN","",12,3,"000286"],["ROSALYN","QUEZADA","GUIEB","",12,3,"000305"],["GILBERT","VELASCO","ADVIENTO","",13,3,"000167"],["REMELO","TAGAPAN","AJEL","",13,3,"000226"],["MELBAR","MONTORIO","BARGASO","",13,3,"000211"],["GERALD","SIAZON","CALIXTO","",13,3,"000046"],["EVELYN","BATALLA","CASTILLO","",13,3,"000307"],["ROMEO","VALENCIA","CONTILLO","",13,3,"000035"],["ROSALIA","DELOS SANTOS","MENDOZA","",13,3,"000003"],["MICHAEL","ADVIENTO","NUEVO","",13,3,"000222"],["REYNANTE","ANTONIO","SURBANO","JR",13,3,"000217"],["VIRGILIO","RAZA","TORRES","",13,3,"000025"],["ELIAS","AGUDO","AGUADA","JR",14,3,"000061"],["VENUS","ANTONIO","AGUADA","",14,3,"000111"],["FELIX","DURUIN","ASUNCION","",14,3,"000106"],["ALVIN","BERGONIA","BACULI","",14,3,"000210"],["CHARMANE","GUEVARRA","BATARINA","",14,3,"000260"],["DIONICIO","TOLENTINO","BLANCE","",14,3,"000221"],["ROVELYN","AGTUCA","CALANOGA","",14,3,"000253"],["PABLO","TOBIAS","DE LEON","",14,3,"000129"],["ARSENIA","MAGLAY","DELA PENA","",14,3,"000073"],["ROCK","PASCUAL","DELA PENA","",14,3,"000242"],["HECTOR","ASUNCION","DURUIN","",14,3,"000018"],["LETICIA","TUMABAO","DURUIN","",14,3,"000239"],["MICHAEL","NMN","ELPEDES","",14,3,"000219"],["DEMPSTER","BACLAGAN","LIGAD","",14,3,"000256"],["CECILLE","AQUINO","MAGLAY","",14,3,"000181"],["JAMES","AGGALOT","MAGLAY","",14,3,"000183"],["ROMMEL","ANGELES","SIABABA","",14,3,"000257"],["RONALD","AGGALOT","TUMABAO","",14,3,"000109"],["FERNANDO","ABUGAN","VILA","",14,3,"000232"],["PERLY","GALANO","ANCHETA","",15,3,"000182"],["ARNEL","VILORIA","BANERA","",15,3,"000176"],["ARTURO","VILORIA","BANERA","JR",15,3,"000191"],["RENIE BOY","SIA","CONTILLO","",15,3,"000063"],["LORVELYN","GANNABAN","SOLDAN","",15,3,"000203"],["JUANITO","ANCHETA","TORRADO","",15,3,"000186"],["REMEDIOS","SIA","TORRADO","",15,3,"000201"],["JOSE","GARMA","UGANIZA","",15,3,"000113"],["VICMAR","CABILDO","CINCO","",16,3,"000039"],["JONE","MEDICO","DE LEON","",16,3,"000243"],["JOSEPHINE","DELA CRUZ","DURUIN","",16,3,"000256"],["LEONARDO","TORRADO","LAGADON","JR",16,3,"000259"],["JONATHAN","DE LEON","MEDINACELI","",16,3,"000211"],["ERICK","PAGULAYAN","PILLOS","",16,3,"000219"],["JUSTINE MARK","MANIPIS","RENON","",16,3,"000048"],["BILLY JOE","AGBULOS","RUECO","",16,3,"000285"],["HERMINIO","ORPILLA","RUECO","",16,3,"000223"],["RESENDO","SACOBO","SACOBO","",16,3,"000218"],["ROMNICK","LAGOC","SACOBO","",16,3,"000289"],["NICOLAS","CABLING","TERNORA","",16,3,"000207"],["ARRIZ RYAN","CORDILLO","TORRADO","",16,3,"000042"],["EFREN","RUECO","UANANG","",16,3,"000002"],["ARNULFO","RAQUEL","CABILDO","",17,3,"000116"],["DARWIN JEDD","RAQUEL","CABILDO","",17,3,"000153"],["MANOLO","CABRIDO","CEDRON","",17,3,"000159"],["MAYNARD","CABILDO","COSMIANO","",17,3,"000117"],["MELINDA","MC DONALD","MERCADO","",17,3,"000250"],["LEONARDO","GEURERRO","UDAY","",17,3,"000025"],["IRENE","CALICA","VERBO","",17,3,"000076"],["JOSEPHINE","ASTRONOMIA","GANNABAN","",18,3,"000070"],["BELINDA","DUMAPAL","GARCIA","",18,3,"000130"],["ROEL","VALDEZ","VERZOLA","",18,3,"000091"],["JOSEPH","GUZMAN","ALCISTO","",19,3,"000204"],["JOHNNY","CRISTAL","AZUL","",19,3,"000225"],["JOVINA","VILLAROZ","AZUL","",19,3,"000246"],["LOLITO","DELLONA","AZUL","",19,3,"000198"],["ROVELYN","ANCHETA","AZUL","",19,3,"000043"],["REYNALIA","FIESTA","CABILLAN","",19,3,"000029"],["NESTOR","TABURADA","CALUBONG","",19,3,"000178"],["ORLANDO","VALENCIA","PASCUA","",19,3,"000053"],["ROBERT","BERGONIA","TABUA","",19,3,"000078"],["ERNESTO","ESCOBAR","VILLAROZ","",19,3,"000222"],["LENIE","TUNGCUL","BACULI","",20,3,"000388"],["EVELYN","BARULO","DE LEON","",20,3,"000105"],["RENE BOY","JOAQUIN","DELOS SANTOS","",20,3,"000339"],["JOMAR","DELA CRUZ","ENCOLLADO","",20,3,"000355"],["GILBERT","SALVADOR","PAVO","",20,3,"000108"],["MENSITA","SALVADOR","PAVO","",20,3,"000008"],["REMALYN","BORQUILLO","CARDENAS","",21,3,"000286"],["MICHELLE","TERRADO","CINCO","",21,3,"000109"],["VIVENCIO","BRONILI","DUQUE","JR",21,3,"000169"],["CORAZON","GARMA","MIRAFUENTE","",21,3,"000130"],["RODOLFO","SULDAN","MOLINA","",21,3,"000255"],["MARILYN","BELO","NACENO","",21,3,"000164"],["LEA","PAAT","PADER","",21,3,"000008"],["MARLON","BRAGADO","PADER","",21,3,"000214"],["MELVA","CABUTAJE","PASCUAL","",21,3,"000077"],["DOMINADOR","CAYABAN","SALINDA","",21,3,"000081"],["TEOFILO","CALUBONG","TACBIAN","",21,3,"000124"],["JOCELYN","PAAT","TAPULAO","",21,3,"000294"],["SAMSON","SAYO","VARILA","",21,3,"000141"],["GLADY MAE","ASUNCION","AGNO","",22,3,"000222"],["ERIC","CARAANG","ASUNCION","",22,3,"000213"],["ORLANDO","MORGADO","ASUNCION","",22,3,"000061"],["TITO","PENALBER","ASUNCION","",22,3,"000200"],["SONNY","YERE","BALANAY","",22,3,"000053"],["FRANCISCO","YUNSON","BULSECO","",22,3,"000336"],["LOWEE","ASUNCION","FONTANILLA","",22,3,"000259"],["MARK IAN","CARAANG","TORRADO","",22,3,"000370"],["JOSE CRISANTO","ESTRELLA","VERZOLA","",22,3,"000163"],["SEVERINO","JAVIER","ALEGRE","",23,3,"000047"],["SHERIL","MANGUHIG","ANCHETA","",23,3,"000007"],["CARLITO","NACENO","BALACANO","",23,3,"000250"],["REYNALDO","GALZOTE","MADRIAGA","",23,3,"000157"],["MILAGROS","CAPILI","VENTULA","",23,3,"000004"],["WILLIAM","CERIA","BANERA","JR",24,3,"000107"],["EDISON","GRAFIL","CARDENAS","",24,3,"000141"],["ANALISA","DUMLAO","FRONDA","",24,3,"000059"],["ARMAN","ALBANO","MADDALORA","",24,3,"000274"],["MARCIAL","BAYAG","QUINTOS","JR",24,3,"000271"],["VISITACION","ACUNA","QUINTOS","",24,3,"000207"],["YOLANDA","PILLOS","TABAYAN","",24,3,"000035"],["NESTOR","MANUEL","TIMBAS","",24,3,"000173"],["DIONICIO","GEROY","TORRADO","",24,3,"000181"],["WILFREDO","ARZADON","TORRES","",24,3,"000212"],["EDNA","DE LEON","VENTULA","",24,3,"000111"],["KENRIC","AGCAOILI","ADVIENTO","",7,4,"000550"],["JOSE MARIE","CACHOLA","BLANDO","",7,4,"000417"],["BOYET","CATINDOY","CAMACAM","",7,4,"R2OXDU"],["ANGIE","PAGUIRIGAN","GALLOTO","",7,4,"000199"],["JUANITO","CANICULA","MANGABANG","III",7,4,"000181"],["ROMELYN","CUDAL","MANGABANG","",7,4,"000571"],["JOMAR","RAMOS","PATTUNG","",7,4,"000049"],["MICHAEL ANGELO","NMN","TUAZON","",7,4,"000513"],["SUSAN JOY","SALAYON","MALLARI","",8,4,"000254"],["HELEN GRACE","ERJAS","APUYAN","",11,4,"000136"],["JENALYN","CORPUZ","MOLINA","",11,4,"000016"],["JONATHAN","SULDAN","PAULASA","",11,4,"000301"],["CESAR NIKKO","TUMBALI","PENALBER","",11,4,"000412"],["CHRISTOPHER","PATTUNG","SOLIMAN","",11,4,"000217"],["MARLON","PAMITTAN","BELEN","",13,4,"000083"],["MERLIN","AYUDAN","SALAMERO","",14,4,"000001"],["JERICK","AQUINO","AGUSTIN","",15,4,"000234"],["EDISON","BALILA","LUDIVICO","",16,4,"000044"],["BENILETH","CINCO","CARDENAS","",21,4,"000028"],["GENESIS","ALCALA","CINCO","",21,4,"000030"],["THELMA","FONTANILLA","CINCO","",21,4,"000032"],["JEDA","PAAT","CURAMMENG","",21,4,"000080"],["KAREN","BELO","PALANGGOY","",21,4,"000192"],["JOSEPH","GARMA","SALINDA","",21,4,"000229"],["GENER","ANCIADO","ASUNCION","",22,4,"000327"],["MARIA MARILYN","SARMIENTO","BUTIHI","",22,4,"VT5Y5H"],["LEIAN PEARL","PASCUA","CENTENO","",22,4,"000224"],["JOSIE","ROSARIO","FLORES","",22,4,"000254"],["JOHNY","TALLUD","PACQUING","",22,4,"000231"],["RICHEL","PATINGA","PAGUIRIGAN","",22,4,"000010"],["DONNA LOU","DUCA","YERE","",22,4,"000258"],["JOSEPHINE","PAGUIRIGAN","SALAZAR","",4,5,"000358"],["ARNULFO","AGUADA","DANIEL","",5,5,"000109"],["PRINCE NELSON","CORPUZ","GUZMAN","JR",5,5,"F3URY9"],["FERDINAND","SURIAGA","SALVADOR","",7,5,"000542"],["RENE","LIBONAO","VERGARA","",10,5,"000188"],["ELMER","UMOSO","NACENO","",21,5,"000257"],["FRANCISCO","PAGUIRIGAN","ASUNCION","JR",22,5,"000253"]];
+
+    function stripAccents(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function cleanTokens(str) {
+      return stripAccents(String(str || ""))
+        .toUpperCase()
+        .replace(/[^A-Z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function stripTrailingSuffix(str) {
+      let s = cleanTokens(str);
+      const parts = s.split(" ");
+      if (parts.length > 1 && /^(JR|SR|II|III|IV|V)$/.test(parts[parts.length - 1])) {
+        parts.pop();
+        s = parts.join(" ");
+      }
+      return s;
+    }
+
+    function normalizeCompact(str, removeSuffix) {
+      const s = removeSuffix ? stripTrailingSuffix(str) : cleanTokens(str);
+      return s.replace(/\s+/g, "");
+    }
+
+    function normalizeFirstVariants(str) {
+      const spaced = stripTrailingSuffix(str);
+      const compact = spaced.replace(/\s+/g, "");
+      const variants = [compact];
+      if (spaced.startsWith("MA ") && spaced.length > 3) {
+        variants.push(("MARIA " + spaced.slice(3)).replace(/\s+/g, ""));
+      } else if (spaced.startsWith("MARIA ") && spaced.length > 6) {
+        variants.push(("MA " + spaced.slice(6)).replace(/\s+/g, ""));
+      }
+      return { spaced, compact, variants, firstToken: spaced.split(" ")[0] || "" };
+    }
+
+    // Damerau-Levenshtein distance (catches adjacent swaps like AGAMATA <-> AGATAMA)
+    function damerauLevenshtein(a, b, maxDist) {
+      const la = a.length;
+      const lb = b.length;
+      if (a === b) return 0;
+      if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+      if (la === 0) return lb;
+      if (lb === 0) return la;
+
+      const d = Array.from({ length: la + 1 }, () => new Array(lb + 1).fill(0));
+      for (let i = 0; i <= la; i++) d[i][0] = i;
+      for (let j = 0; j <= lb; j++) d[0][j] = j;
+
+      for (let i = 1; i <= la; i++) {
+        let rowMin = maxDist + 1;
+        for (let j = 1; j <= lb; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          let val = Math.min(
+            d[i - 1][j] + 1,
+            d[i][j - 1] + 1,
+            d[i - 1][j - 1] + cost
+          );
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            val = Math.min(val, d[i - 2][j - 2] + 1);
+          }
+          d[i][j] = val;
+          if (val < rowMin) rowMin = val;
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+      }
+      return d[la][lb];
+    }
+
+    function formatDisplayName(rec) {
+      const base = rec.fn + " " + rec.mn + " " + rec.ln;
+      if (!rec.sfx) return base;
+      const cleanSfx = rec.sfx.replace(/\.$/, "");
+      return base + ", " + cleanSfx;
+    }
+
+    // Pre-index records for instant offline search
+    const DB = RAW_RECORDS.map((row, idx) => {
+      const fn = row[0];
+      const mn = row[1];
+      const ln = row[2];
+      const sfx = row[3];
+      const brgy = BARANGAYS[row[4]];
+      const remObj = REMARKS[row[5]];
+      const tail = row[6];
+      const fv = normalizeFirstVariants(fn);
+      const mnNorm = normalizeCompact(mn, false);
+      return {
+        id: idx,
+        fn,
+        mn,
+        ln,
+        sfx,
+        brgy,
+        remark: remObj.t,
+        category: remObj.c,
+        tails: [tail],
+        fnSpaced: fv.spaced,
+        fnNorm: fv.compact,
+        fnVariants: fv.variants,
+        fnFirstToken: fv.firstToken,
+        mnNorm,
+        mnInit: mnNorm.charAt(0),
+        lnNorm: normalizeCompact(ln, true),
+      };
+    });
+
+    // Update footer stats dynamically from baked-in data
+    const statsEl = document.getElementById("recordStats");
+    if (statsEl) {
+      statsEl.textContent = DB.length.toLocaleString("en-US") + " a rekord \u00b7 " + BARANGAYS.length + " a barangay";
+    }
+
+    // Collapse identical-person duplicate rows (same normalized name + barangay + remark)
+    function collapseIdenticalMatches(list) {
+      const map = new Map();
+      for (const r of list) {
+        const key = r.fnNorm + "|" + r.mnNorm + "|" + r.lnNorm + "|" + r.sfx.replace(/\.$/, "") + "|" + r.brgy + "|" + r.remark;
+        if (!map.has(key)) {
+          map.set(key, Object.assign({}, r, { tails: r.tails.slice() }));
+        } else {
+          const existing = map.get(key);
+          for (const t of r.tails) {
+            if (!existing.tails.includes(t)) existing.tails.push(t);
+          }
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function firstMatchesExact(qFn, rec) {
+      for (const v of qFn.variants) {
+        if (rec.fnVariants.includes(v)) return true;
+      }
+      return false;
+    }
+
+    function searchFarmers(rawFn, rawMn, rawLn) {
+      const qFn = normalizeFirstVariants(rawFn);
+      const qMn = normalizeCompact(rawMn, false);
+      const qLn = normalizeCompact(rawLn, true);
+
+      // Tier 1: Exact normalized match
+      const exact = [];
+      for (const rec of DB) {
+        if (rec.lnNorm === qLn && rec.mnNorm === qMn && firstMatchesExact(qFn, rec)) {
+          exact.push(rec);
+        }
+      }
+      if (exact.length > 0) {
+        return { type: "exact", items: collapseIdenticalMatches(exact) };
+      }
+
+      // Tier 2: Middle-initial match (1-letter middle name input)
+      if (qMn.length === 1) {
+        const initMatches = [];
+        for (const rec of DB) {
+          if (rec.lnNorm === qLn && rec.mnInit === qMn && firstMatchesExact(qFn, rec)) {
+            initMatches.push(rec);
+          }
+        }
+        if (initMatches.length > 0) {
+          return { type: "initial", items: collapseIdenticalMatches(initMatches) };
+        }
+      }
+
+      // Tier 3: Tight close-match suggestions
+      const near = [];
+      const seenIds = new Set();
+
+      // 3a: Swapped First Name & Last Name
+      const qSwapFn = normalizeFirstVariants(rawLn);
+      const qSwapLn = normalizeCompact(rawFn, true);
+      for (const rec of DB) {
+        const mnOk = rec.mnNorm === qMn || (qMn.length === 1 && rec.mnInit === qMn);
+        if (mnOk && rec.lnNorm === qSwapLn && firstMatchesExact(qSwapFn, rec)) {
+          near.push({ rec, score: 0.2 });
+          seenIds.add(rec.id);
+        }
+      }
+
+      // 3b: Multi-word first name partial match (e.g. "MARK" -> "MARK ANTHONY")
+      for (const rec of DB) {
+        if (seenIds.has(rec.id)) continue;
+        const mnOk = rec.mnNorm === qMn || (qMn.length === 1 && rec.mnInit === qMn);
+        if (mnOk && rec.lnNorm === qLn) {
+          const qTok = qFn.firstToken;
+          if (qTok.length >= 3 && (rec.fnFirstToken === qTok || rec.fnSpaced.split(" ").includes(qFn.spaced))) {
+            near.push({ rec, score: 0.5 });
+            seenIds.add(rec.id);
+          }
+        }
+      }
+
+      // 3c: Damerau-Levenshtein slight typo tolerance
+      for (const rec of DB) {
+        if (seenIds.has(rec.id)) continue;
+        const maxFn = Math.max(qFn.compact.length, rec.fnNorm.length) >= 7 ? 2 : 1;
+        const maxLn = Math.max(qLn.length, rec.lnNorm.length) >= 7 ? 2 : 1;
+
+        let dFn = maxFn + 1;
+        for (const qv of qFn.variants) {
+          for (const rv of rec.fnVariants) {
+            const dist = damerauLevenshtein(qv, rv, maxFn);
+            if (dist < dFn) dFn = dist;
+          }
+        }
+        if (dFn > maxFn) continue;
+
+        const dLn = damerauLevenshtein(qLn, rec.lnNorm, maxLn);
+        if (dLn > maxLn) continue;
+
+        let dMn;
+        if (qMn.length === 1) {
+          if (rec.mnInit !== qMn) continue;
+          dMn = 0.5;
+        } else {
+          const maxMn = (dFn === 0 && dLn === 0 && Math.max(qMn.length, rec.mnNorm.length) >= 6) ? 2 : 1;
+          dMn = damerauLevenshtein(qMn, rec.mnNorm, maxMn);
+          if (dMn > maxMn) continue;
+        }
+
+        const total = dFn + dLn + dMn;
+        const maxTotal = (qFn.compact.length + qLn.length >= 12) ? 3 : 2;
+        if (total > 0 && total <= maxTotal) {
+          if ((qFn.compact.length <= 3 || qLn.length <= 3) && dFn > 0 && dLn > 0) continue;
+          near.push({ rec, score: total });
+          seenIds.add(rec.id);
+        }
+      }
+
+      if (near.length > 0) {
+        near.sort((a, b) => a.score - b.score);
+        const collapsed = collapseIdenticalMatches(near.map(x => x.rec)).slice(0, 3);
+        return { type: "near", items: collapsed };
+      }
+
+      return { type: "none", items: [] };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // DOM elements
+    const form = document.getElementById("searchForm");
+    const firstInput = document.getElementById("firstName");
+    const middleInput = document.getElementById("middleName");
+    const lastInput = document.getElementById("lastName");
+    const inputs = [
+      { el: firstInput, err: document.getElementById("firstNameError"), msg: "Pangngaasi ta isurat ti umuna a naganmo." },
+      { el: middleInput, err: document.getElementById("middleNameError"), msg: "Pangngaasi ta isurat ti tengnga a naganmo (wenno umuna a letra)." },
+      { el: lastInput, err: document.getElementById("lastNameError"), msg: "Pangngaasi ta isurat ti apelyidom." },
+    ];
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const textSizeBtn = document.getElementById("textSizeBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalDialog = document.getElementById("modalDialog");
+    const modalStatusPill = document.getElementById("modalStatusPill");
+    const modalBody = document.getElementById("modalBody");
+    const modalFooter = document.getElementById("modalFooter");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const printSlip = document.getElementById("printSlip");
+
+    let lastFocusedEl = null;
+    let currentResultState = null;
+    let currentQueryText = "";
+    let copyTimer = null;
+
+    // Large text accessibility toggle
+    function setLargeText(enabled) {
+      document.documentElement.classList.toggle("large-text", enabled);
+      textSizeBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+      textSizeBtn.querySelector("span:last-child").textContent = enabled ? "Normal a Letra" : "Dakkel a Letra";
+      try { localStorage.setItem("alcala_ect_large_text", enabled ? "1" : "0"); } catch (_) {}
+    }
+
+    if (textSizeBtn && !textSizeBtn.hidden) {
+      try {
+        if (localStorage.getItem("alcala_ect_large_text") === "1") {
+          setLargeText(true);
+        }
+      } catch (_) {}
+    }
+
+    textSizeBtn.addEventListener("click", () => {
+      setLargeText(!document.documentElement.classList.contains("large-text"));
+    });
+
+    // Inline clear buttons & validation feedback
+    function syncClearBtn(inputEl) {
+      const btn = form.querySelector('.clear-input-btn[data-target="' + inputEl.id + '"]');
+      if (btn) btn.classList.toggle("visible", inputEl.value.length > 0);
+    }
+
+    function clearFieldError(item) {
+      item.el.removeAttribute("aria-invalid");
+      item.err.textContent = "";
+      item.err.classList.remove("visible");
+    }
+
+    function showFieldError(item) {
+      item.el.setAttribute("aria-invalid", "true");
+      item.err.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>' +
+        "<span>" + escapeHtml(item.msg) + "</span>";
+      item.err.classList.add("visible");
+    }
+
+    inputs.forEach((item) => {
+      item.el.addEventListener("input", () => {
+        syncClearBtn(item.el);
+        if (item.el.value.trim().length > 0) clearFieldError(item);
+      });
+      syncClearBtn(item.el);
+    });
+
+    form.querySelectorAll(".clear-input-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) {
+          target.value = "";
+          syncClearBtn(target);
+          target.focus();
+        }
+      });
+    });
+
+    function resetForm(shouldFocus) {
+      inputs.forEach((item) => {
+        item.el.value = "";
+        clearFieldError(item);
+        syncClearBtn(item.el);
+      });
+      if (shouldFocus) firstInput.focus();
+    }
+
+    clearAllBtn.addEventListener("click", () => resetForm(true));
+
+    // Inline SVG icons
+    const ICONS = {
+      alert: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+      users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>',
+      pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+      idCard: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 12h4"/><path d="M14 12h4"/></svg>',
+      phone: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+      print: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>',
+      chevron: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+      back: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+      search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+      tip: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    };
+
+    function setModalTone(tone) {
+      modalDialog.classList.remove("tone-amber", "tone-slate", "tone-green");
+      modalDialog.classList.add("tone-" + tone);
+    }
+
+    function copyTextSafe(text, btn) {
+      function markCopied() {
+        clearTimeout(copyTimer);
+        btn.classList.add("copied");
+        btn.innerHTML = ICONS.check + "<span>Nakopian!</span>";
+        copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = ICONS.copy + "<span>Kopien ti Remarks</span>";
+        }, 2200);
+      }
+      function fallbackCopy() {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          markCopied();
+        } catch (_) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function preparePrintSlip(rec) {
+      const fullName = formatDisplayName(rec);
+      const maskedRsbsa = rec.tails.map(t => "\u2022\u2022\u2022\u2022-" + t).join(" / ");
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-PH", {
+        year: "numeric", month: "long", day: "numeric"
+      });
+      const logoEl = document.getElementById("maoLogoImg");
+      const logoTag = logoEl ? '<img class="ps-logo" src="' + logoEl.src + '" alt="MAO Alcala Logo">' : "";
+      printSlip.innerHTML =
+        '<div class="ps-head">' +
+          logoTag +
+          '<div>' +
+            '<p class="ps-kicker">Office of the Municipal Agriculturist &middot; Alcala, Cagayan</p>' +
+            '<h1 class="ps-title">2026 DSWD ECT &mdash; VERIFICATION SYSTEM</h1>' +
+          '</div>' +
+        "</div>" +
+        '<div class="ps-row"><span class="ps-label">Nagan ti Mannalon</span><span class="ps-val">' + escapeHtml(fullName) + "</span></div>" +
+        '<div class="ps-row"><span class="ps-label">Barangay</span><span>Brgy. ' + escapeHtml(rec.brgy) + ", Alcala, Cagayan</span></div>" +
+        '<div class="ps-row"><span class="ps-label">RSBSA (Naabbongan)</span><span>' + escapeHtml(maskedRsbsa) + "</span></div>" +
+        '<div class="ps-remarks">' +
+          '<span class="ps-label">Remarks / Rason (' + escapeHtml(rec.category) + ")</span>" +
+          '<p class="ps-rem-text">' + escapeHtml(rec.remark) + "</p>" +
+          '<p class="ps-at">' + escapeHtml(AT_REMINDER) + "</p>" +
+        "</div>" +
+        '<div class="ps-rsbsa-note">' + escapeHtml(RSBSA_NOTICE) + "</div>" +
+        '<div class="ps-foot">' +
+          "<span>Naibatay iti 2026 DSWD ECT Masterlist (Alcala, Cagayan)</span>" +
+          "<span>Na-print: " + escapeHtml(dateStr) + "</span>" +
+        "</div>";
+      printSlip.classList.add("ready");
+    }
+
+    function renderRecordView(rec, opts) {
+      opts = opts || {};
+      setModalTone("amber");
+      modalStatusPill.className = "status-pill amber";
+      modalStatusPill.innerHTML = ICONS.alert + "<span>Saan a Benepisiario</span>";
+
+      const fullName = formatDisplayName(rec);
+      const maskedRsbsa = rec.tails.map(t => "\u2022\u2022\u2022\u2022-" + t).join(", ");
+      const rsbsaLabel = rec.tails.length > 1 ? "RSBSA (" + rec.tails.length + " a rekord):" : "RSBSA:";
+
+      let contextHtml = "";
+      if (opts.showBack) {
+        contextHtml +=
+          '<div><button type="button" id="backToListBtn" class="back-link-btn">' +
+            ICONS.back + "<span>Agsubli kadagiti resulta</span>" +
+          "</button></div>";
+      }
+      if (opts.note) {
+        contextHtml += '<div class="match-context-note">' + ICONS.tip + "<span>" + escapeHtml(opts.note) + "</span></div>";
+      }
+
+      modalBody.innerHTML =
+        contextHtml +
+        '<div class="farmer-identity">' +
+          '<div class="identity-kicker">Nagan ti Mannalon</div>' +
+          '<h2 id="modalHeading" class="farmer-name">' + escapeHtml(fullName) + "</h2>" +
+          '<div class="farmer-meta">' +
+            '<span class="meta-item">' + ICONS.pin + "<span>Brgy. " + escapeHtml(rec.brgy) + ", Alcala, Cagayan</span></span>" +
+            '<span class="meta-item">' + ICONS.idCard + "<span>" + escapeHtml(rsbsaLabel) + " " + escapeHtml(maskedRsbsa) + "</span></span>" +
+          "</div>" +
+        "</div>" +
+        '<div class="remarks-box">' +
+          '<div class="remarks-box-top">' +
+            '<span class="remarks-label">Remarks / Rason</span>' +
+            '<span class="remarks-category">' + escapeHtml(rec.category) + "</span>" +
+          "</div>" +
+          '<p class="remarks-text">' + escapeHtml(rec.remark) + "</p>" +
+          '<hr class="remarks-divider">' +
+          '<p class="remarks-at-note">' + ICONS.phone + "<span>" + escapeHtml(AT_REMINDER) + "</span></p>" +
+        "</div>" +
+        '<div class="rsbsa-reassurance">' +
+          ICONS.check +
+          "<span>" + escapeHtml(RSBSA_NOTICE) + "</span>" +
+        "</div>" +
+        '<div class="utility-row">' +
+          '<button type="button" id="copyRemarkBtn" class="util-btn">' + ICONS.copy + "<span>Kopien ti Remarks</span></button>" +
+          '<button type="button" id="printSlipBtn" class="util-btn">' + ICONS.print + "<span>I-print</span></button>" +
+        "</div>";
+
+      modalFooter.innerHTML =
+        '<button type="button" id="searchAgainBtn" class="btn btn-primary">' + ICONS.search + "<span>Agbirok Manen</span></button>" +
+        '<button type="button" id="closeFooterBtn" class="btn btn-secondary"><span>Iserra</span></button>';
+
+      preparePrintSlip(rec);
+
+      const backBtn = document.getElementById("backToListBtn");
+      if (backBtn && currentResultState) {
+        backBtn.addEventListener("click", () => renderCandidateList(currentResultState));
+      }
+
+      const copyBtn = document.getElementById("copyRemarkBtn");
+      copyBtn.addEventListener("click", () => {
+        const payload =
+          "DSWD ECT 2026 \u2014 Alcala, Cagayan\n" +
+          "Nagan: " + fullName + "\n" +
+          "Barangay: Brgy. " + rec.brgy + ", Alcala, Cagayan\n" +
+          "Estado: Saan a Benepisiario\n" +
+          "Remarks: " + rec.remark + "\n\n" +
+          AT_REMINDER + "\n\n" +
+          RSBSA_NOTICE;
+        copyTextSafe(payload, copyBtn);
+      });
+
+      document.getElementById("printSlipBtn").addEventListener("click", () => {
+        preparePrintSlip(rec);
+        try { window.print(); } catch (_) {}
+      });
+
+      document.getElementById("searchAgainBtn").addEventListener("click", () => {
+        closeModal(false);
+        resetForm(true);
+      });
+      document.getElementById("closeFooterBtn").addEventListener("click", () => closeModal(true));
+      modalBody.scrollTop = 0;
+    }
+
+    function renderCandidateList(result) {
+      printSlip.classList.remove("ready");
+      setModalTone("slate");
+      const isNear = result.type === "near";
+      modalStatusPill.className = "status-pill slate";
+      modalStatusPill.innerHTML =
+        ICONS.users +
+        "<span>" + (isNear ? "Umasping a Nagan" : "Adda " + result.items.length + " a Kapada") + "</span>";
+
+      const title = isNear
+        ? "Awan ti eksakto a kapada ti espeling"
+        : "Pilien ti umiso a naganmo";
+      const desc = isNear
+        ? "Awan ti eksakto a kapada ti inbirokmo, ngem adda umasping a nagan iti listaan. Pinduten no sika daytoy:"
+        : "Adda " + result.items.length + " a rekord a kapada ti inbirokmo. Pinduten ti umiso a naganmo tapno makita ti remarks:";
+
+      const listHtml = result.items.map((rec, i) => {
+        const fullName = formatDisplayName(rec);
+        const tailStr = rec.tails.map(t => "\u2022\u2022\u2022\u2022-" + t).join(", ");
+        return (
+          '<button type="button" class="candidate-btn" data-idx="' + i + '">' +
+            "<span>" +
+              '<span class="candidate-name">' + escapeHtml(fullName) + "</span>" +
+              '<span class="candidate-sub">Brgy. ' + escapeHtml(rec.brgy) + " &middot; RSBSA: " + escapeHtml(tailStr) + "</span>" +
+            "</span>" +
+            '<span class="candidate-arrow">' + ICONS.chevron + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      modalBody.innerHTML =
+        '<h2 id="modalHeading" class="modal-title">' + escapeHtml(title) + "</h2>" +
+        '<div class="query-chip"><span>Inbirok:</span>' + escapeHtml(currentQueryText) + "</div>" +
+        '<p class="modal-desc">' + escapeHtml(desc) + "</p>" +
+        '<div class="candidate-list">' + listHtml + "</div>";
+
+      if (isNear) {
+        modalFooter.innerHTML =
+          '<button type="button" id="notMeBtn" class="btn btn-primary"><span>Saan a siak daytoy</span></button>' +
+          '<button type="button" id="editQueryBtn" class="btn btn-secondary"><span>Baliwan ti Nagan</span></button>';
+        document.getElementById("notMeBtn").addEventListener("click", () => renderNotFoundView());
+        document.getElementById("editQueryBtn").addEventListener("click", () => closeModal(true));
+      } else {
+        modalFooter.innerHTML =
+          '<button type="button" id="editQueryBtn" class="btn btn-primary"><span>Baliwan ti Nagan</span></button>' +
+          '<button type="button" id="closeFooterBtn" class="btn btn-secondary"><span>Iserra</span></button>';
+        document.getElementById("editQueryBtn").addEventListener("click", () => closeModal(true));
+        document.getElementById("closeFooterBtn").addEventListener("click", () => closeModal(true));
+      }
+
+      modalBody.querySelectorAll(".candidate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = result.items[Number(btn.dataset.idx)];
+          const note = isNear
+            ? "Napili manipud kadagiti umasping a nagan."
+            : (result.type === "initial" ? "Nasarak babaen iti inisial ti tengnga a nagan." : "");
+          renderRecordView(chosen, { showBack: true, note });
+          modalDialog.focus();
+        });
+      });
+      modalBody.scrollTop = 0;
+    }
+
+    function renderNotFoundView() {
+      printSlip.classList.remove("ready");
+      setModalTone("green");
+      modalStatusPill.className = "status-pill green";
+      modalStatusPill.innerHTML = ICONS.check + "<span>Awan iti Daytoy a Listaan</span>";
+
+      modalBody.innerHTML =
+        '<h2 id="modalHeading" class="modal-title">Awan ti naganmo iti listaan dagiti saan a benepisiario</h2>' +
+        '<div class="query-chip"><span>Inbirok:</span>' + escapeHtml(currentQueryText) + "</div>" +
+        '<p class="modal-desc">Saan a nasarakan daytoy a nagan iti 2026 masterlist dagiti <strong>saan a benepisiario</strong> ti DSWD Emergency Cash Transfer (ECT) iti Alcala, Cagayan.</p>' +
+        '<ul class="tips-list">' +
+          "<li>" + ICONS.tip + "<span>Siguraduen nga umiso ti espeling ti umuna, tengnga a nagan (wenno inisial), ken apelyidom.</span></li>" +
+          "<li>" + ICONS.tip + "<span>Tapno makumpirma no nairamanka kas benepisiario wenno no adda pay pakaammo maipapan iti listaan, makiuman iti opisinami.</span></li>" +
+        "</ul>" +
+        '<div class="notfound-at-box">' +
+          ICONS.phone +
+          "<span>" + escapeHtml(AT_REMINDER) + "</span>" +
+        "</div>";
+
+      modalFooter.innerHTML =
+        '<button type="button" id="editQueryBtn" class="btn btn-primary"><span>Baliwan ti Nagan</span></button>' +
+        '<button type="button" id="searchAgainBtn" class="btn btn-secondary"><span>Agbirok Manen</span></button>';
+
+      document.getElementById("editQueryBtn").addEventListener("click", () => {
+        closeModal(false);
+        firstInput.focus();
+        firstInput.select();
+      });
+      document.getElementById("searchAgainBtn").addEventListener("click", () => {
+        closeModal(false);
+        resetForm(true);
+      });
+      modalBody.scrollTop = 0;
+    }
+
+    function openModal() {
+      lastFocusedEl = document.activeElement;
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(() => {
+        modalDialog.focus();
+      });
+    }
+
+    function closeModal(restoreFocus) {
+      clearTimeout(copyTimer);
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    modalCloseBtn.addEventListener("click", () => closeModal(true));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal(true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = modalDialog.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === modalDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Search trigger handler (uses button click + Enter key so it works even inside strict sandboxed iframes)
+    const searchBtn = document.getElementById("searchBtn");
+
+    function handleSearch() {
+      let firstInvalid = null;
+      inputs.forEach((item) => {
+        const val = item.el.value.trim();
+        if (!val || normalizeCompact(val, false).length === 0) {
+          showFieldError(item);
+          if (!firstInvalid) firstInvalid = item.el;
+        } else {
+          clearFieldError(item);
+        }
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const fnVal = firstInput.value.trim();
+      const mnVal = middleInput.value.trim();
+      const lnVal = lastInput.value.trim();
+      currentQueryText = (fnVal + " " + mnVal + " " + lnVal).replace(/\s+/g, " ").toUpperCase();
+
+      const result = searchFarmers(fnVal, mnVal, lnVal);
+      currentResultState = result;
+
+      if (result.type === "exact" && result.items.length === 1) {
+        renderRecordView(result.items[0], { showBack: false });
+      } else if (result.type === "initial" && result.items.length === 1) {
+        renderRecordView(result.items[0], {
+          showBack: false,
+          note: "Nasarak babaen iti inisial ti tengnga a nagan."
+        });
+      } else if (result.items.length > 0) {
+        renderCandidateList(result);
+      } else {
+        renderNotFoundView();
+      }
+
+      openModal();
+    }
+
+    searchBtn.addEventListener("click", handleSearch);
+    inputs.forEach((item) => {
+      item.el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleSearch();
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
